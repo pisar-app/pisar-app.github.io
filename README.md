@@ -19,7 +19,7 @@ python3 tools/build.py
 | Языки, строки шапки, подвала и подсказки | `tools/i18n.py` (`LANGS`, `HEAD`, `FOOT`) |
 | Разметка шапки, `hreflang`, подключение `site.css` и `site.js` | `tools/nav.py` |
 | Разметка подвала | `tools/footer.py` |
-| Соцсети (значки в подвале, `sameAs` в разметке, строка в `llms.txt`) | `tools/i18n.py` (`SOCIAL`, `social_row`), стили `.fsoc` в `assets/site.css` |
+| Соцсети (значки в подвале, `sameAs` в разметке, строка в `llms.txt`) | `tools/i18n.py` (`SOCIAL`: порядок и языки, `'*'` везде, `'ru'` только на русских; убрать сеть: удалить строку), стили `.fsoc` в `assets/site.css` |
 | Стили шапки (вкладки Android и Mac), подвала, списка языков, значков магазинов | `assets/site.css` |
 | Список языков, меню ☰, подсказка о языке | `assets/site.js` |
 | База стилей статей и документов | `tools/base.css` (из неё и стилей статей в `blog.py` собирается `assets/blog.css`) |

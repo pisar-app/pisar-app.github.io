@@ -7,7 +7,7 @@
 import sys, os, re, json, html, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from i18n import SITE, EMAIL, FOOT, t
+from i18n import SITE, EMAIL, FOOT, t, social_urls
 import nav, footer, toc
 import pages as layout
 
@@ -210,7 +210,7 @@ def home(lang, L):
     faq_ld = {"@type": "FAQPage", "@id": f"{SITE}/{lang}/#faq", "mainEntity": [
         {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in L.FAQ]}
     s = LD_RE.sub('', s, count=1)
-    s = s.replace('<link rel="preconnect"', ld_tag({"@context": "https://schema.org", "@graph": [ORG, app, faq_ld]}) + '<link rel="preconnect"', 1)
+    s = s.replace('<link rel="preconnect"', ld_tag({"@context": "https://schema.org", "@graph": [{**ORG, "sameAs": social_urls(lang)}, app, faq_ld]}) + '<link rel="preconnect"', 1)
     return s
 
 

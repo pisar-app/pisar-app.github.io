@@ -4,7 +4,7 @@
 import sys, os, re, json, html, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nav, footer, pages
-from i18n import SOCIAL, SOCIAL_URLS
+from i18n import socials, social_urls
 ROOT = sys.argv[1]
 SITE = 'https://pisar-app.ru'
 RUSTORE = 'https://www.rustore.ru/catalog/app/com.pisar.android'
@@ -56,7 +56,7 @@ ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Pozdnekov Labs", "url": 
        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon.png"}, "email": EMAIL,
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL,
                         "availableLanguage": ["ru", "en"]},
-       "sameAs": SOCIAL_URLS}
+       "sameAs": social_urls('ru')}
 DESC = ('Писарь: диктовка в любом поле Android. Распознаёт речь прямо на телефоне, без интернета. '
         'Бесплатно, без рекламы и аккаунта.')
 APP = {"@type": "MobileApplication", "@id": APP_ID, "name": "Писарь",
@@ -235,7 +235,9 @@ order = re.findall(r'href="/ru/blog/([a-z0-9-]+)/"', rd('ru/blog/index.html'))
 rank = {s: i for i, s in reversed(list(enumerate(order)))}
 arts.sort(key=lambda a: rank.get(a[0], 999))
 
-SOC_MD = ', '.join(f'{n} {u}' for _, n, u, _ in SOCIAL) + ', Boosty ' + SOCIAL_URLS[-1]
+def soc_md(lang=None): return ', '.join(f'{n} {u}' for _, n, u, _ in socials(lang)) + ', Boosty ' + social_urls()[-1]
+SOC_MD = soc_md()  # русский раздел и общий список: все сети
+SOC_MD_EN = soc_md('en')  # другие языки: только сети для них
 
 FACTS_RU = '''- Что это: приложение для Android. Добавляет кнопку диктовки P у любого поля ввода; сказанное печатается туда, где курсор. Это не клавиатура: ваша клавиатура остаётся прежней.
 - Без интернета: речь распознаётся на самом телефоне, звук и текст никуда не отправляются. Интернет нужен один раз, чтобы скачать язык, и ещё для расшифровки файла по ссылке и оплаты Pro.
@@ -258,7 +260,7 @@ FACTS_EN = '''Pisar is an offline voice typing app for Android by Pozdnekov Labs
 - Requires Android 10+ and a 64-bit CPU. Uses the Android Accessibility Service to see the text field and insert text; never reads password fields.
 - Available on RuStore: {rustore}. Coming to Xiaomi GetApps, Huawei AppGallery and Google Play.
 - Support: {email}. Privacy policy: {site}/en/privacy/
-- Social: {soc}.'''.format(rustore=RUSTORE, email=EMAIL, site=SITE, soc=SOC_MD)
+- Social: {soc}.'''.format(rustore=RUSTORE, email=EMAIL, site=SITE, soc=SOC_MD_EN)
 
 # справка на остальных 8 языках карточек (термины как в карточках магазинов)
 INTL = [

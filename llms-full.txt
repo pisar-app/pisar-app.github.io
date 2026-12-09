@@ -14,7 +14,7 @@
 - Ограничения: иногда ошибается в шуме, при быстрой речи и в редких словах (помогает словарь); языки занимают место на телефоне; на старых телефонах медленнее.
 - Где скачать: RuStore (https://www.rustore.ru/catalog/app/com.pisar.android). Скоро в Xiaomi GetApps, Huawei AppGallery и Google Play.
 - Разработчик: Pozdnekov Labs. Поддержка: poal0208@gmail.com.
-- Соцсети: VK https://vk.ru/club244074878, YouTube https://www.youtube.com/@pozdnyakov-w1c, TikTok https://www.tiktok.com/@pisarpro, Rutube https://rutube.ru/channel/83838182/, Boosty https://boosty.to/pozdnekov.
+- Соцсети: TikTok https://www.tiktok.com/@pisarpro, YouTube https://www.youtube.com/@pozdnyakov-w1c, VK https://vk.ru/club244074878, Rutube https://rutube.ru/channel/83838182/, Boosty https://boosty.to/pozdnekov.
 
 ## In English
 
@@ -27,7 +27,7 @@ Pisar is an offline voice typing app for Android by Pozdnekov Labs. It adds a di
 - Requires Android 10+ and a 64-bit CPU. Uses the Android Accessibility Service to see the text field and insert text; never reads password fields.
 - Available on RuStore: https://www.rustore.ru/catalog/app/com.pisar.android. Coming to Xiaomi GetApps, Huawei AppGallery and Google Play.
 - Support: poal0208@gmail.com. Privacy policy: https://pisar-app.ru/en/privacy/
-- Social: VK https://vk.ru/club244074878, YouTube https://www.youtube.com/@pozdnyakov-w1c, TikTok https://www.tiktok.com/@pisarpro, Rutube https://rutube.ru/channel/83838182/, Boosty https://boosty.to/pozdnekov.
+- Social: TikTok https://www.tiktok.com/@pisarpro, YouTube https://www.youtube.com/@pozdnyakov-w1c, Boosty https://boosty.to/pozdnekov.
 
 ## Deutsch (de)
 
