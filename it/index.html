@@ -544,7 +544,9 @@ html.tour-first .hero{display:none}
 .tour-dots button,.tour-play{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tour-dots button{width:30px;height:20px;display:grid;place-items:center}
 .tour-dots i{display:block;width:5px;height:5px;border-radius:3px;background:var(--muted);opacity:.55;transition:height .3s ease,opacity .3s ease}
-.tour-dots button.on i{height:18px;opacity:1;background:var(--fg);background:linear-gradient(var(--fg) calc(var(--p,0) * 100%),color-mix(in srgb,var(--fg) 30%,transparent) 0)}
+.tour-dots button.on i{height:18px;opacity:1;background:var(--fg)}
+/* как у Dictator: без ▶ полоска главы сплошная; при ▶ серая дорожка, заливка бежит от начала до конца главы */
+.tour.playing .tour-dots button.on i{background:color-mix(in srgb,var(--fg) 30%,transparent);background:linear-gradient(var(--fg) calc(var(--p,0) * 100%),color-mix(in srgb,var(--fg) 30%,transparent) 0)}
 .tour-play{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .tour-play svg{width:12px;height:12px;fill:var(--fg)}
 .tour-play .i-pause,.tour.playing .tour-play .i-play{display:none}
