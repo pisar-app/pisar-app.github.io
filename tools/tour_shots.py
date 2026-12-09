@@ -5,7 +5,7 @@
 # В сборку (build.py) не входит: запускать, когда в pisar-android переснялись экраны:
 #   python3 tools/tour_shots.py [путь к pisar-android]
 import os, sys, json
-from PIL import Image, ImageStat, ImageDraw
+from PIL import Image, ImageDraw, ImageStat
 
 ANDROID = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/Documents/Project/pisar-android')
 V2 = os.path.join(ANDROID, 'tools', 'store-screens', 'v2')
@@ -52,6 +52,73 @@ def tidy(scr):
     return s
 
 
+def field_box(s):
+    """Поле ввода в чате: последняя полоса не цвета фона на линии x=300 (как в compose.clean_send)."""
+    bg = s.getpixel((8, 1450)); runs = []; cur = None
+    for y in range(1150, 1720):
+        on = C.diff(s.getpixel((300, y)), bg) > 8
+        if on and cur is None: cur = y
+        if not on and cur is not None: runs.append((cur, y)); cur = None
+    return runs[-1]
+
+
+def live(lang, theme, cfg):
+    """Глава 1, живая диктовка, из настоящих снимков: чат без текста в поле (фон), кусок поля с текстом (встаёт после ✓),
+    кнопка P и полоска записи (с экрана «Диктовка» Писаря). Возвращает картинки и места в процентах экрана."""
+    sh = lambda n: Image.open(os.path.join(V2, 'shots', f'{lang}_{theme}_{n}.png')).convert('RGB')
+    full = tidy(C.fixbar(sh(1)))  # compose.clean_send путает поле в 4 строки с сообщением выше, кнопку не трогаем
+    fy0, fy1 = field_box(full)
+    fc = full.getpixel((110, fy0 + 24))  # цвет поля слева от текста
+    dr = ImageDraw.Draw(full)
+    # в снимках не на русском кнопка P уже стоит в углу чата (из эмулятора): убираем, её показывает анимация
+    org = [(x, y) for x in range(860, 1080, 3) for y in range(150, fy0, 3)
+           if (lambda q: q[0] > 200 and 120 < q[1] < 200 and q[2] < 100)(full.getpixel((x, y)))]
+    if org:
+        oy = (min(q[1] for q in org) + max(q[1] for q in org)) // 2
+        dr.rectangle((940, oy - 75, 1079, oy + 75), fill=full.getpixel((930, oy)))
+    # полоса над клавиатурой с микрофоном: в постах клавиатура без неё (иконки закрашиваем цветом клавиатуры)
+    kb = full.getpixel((3, fy1 + 300)); y = fy1 + 4
+    while y < fy1 + 120 and C.diff(full.getpixel((3, y)), kb) > 6: y += 1  # верх клавиатуры
+    y += 4; top = y; band = None
+    while y < top + 260:
+        busy = any(C.diff(full.getpixel((x, y)), kb) > 30 for x in range(20, 1060, 6))
+        if busy and band is None: band = [y, y]
+        elif busy: band[1] = y
+        elif band: break
+        y += 2
+    if band and band[1] - band[0] <= 90:
+        dr.rectangle((0, band[0] - 6, 1079, band[1] + 6), fill=kb)
+    tb = (118, fy0 + 6, 800, fy1 - 6)    # текст: от «+» до смайлика
+    empty = full.copy(); dr = ImageDraw.Draw(empty); dr.rectangle(tb, fill=fc)
+    dr.rectangle((900, fy0 - 10, 1079, fy1 - 150), fill=full.getpixel((1070, fy0 - 20)))  # счётчик «42 / 2» над кнопкой: в пустом поле его нет
+    text = full.crop(tb)
+    tip = C.fixbar(sh('tip'))
+    org = [(x, y) for x in range(100, 500, 2) for y in range(1050, 1500, 2)
+           if (lambda q: q[0] > 220 and 130 < q[1] < 200 and q[2] < 90)(tip.getpixel((x, y)))]
+    gx0, gx1 = min(q[0] for q in org), max(q[0] for q in org); gy0, gy1 = min(q[1] for q in org), max(q[1] for q in org)
+    cx, cy = (gx0 + gx1) // 2, (gy0 + gy1) // 2; card = tip.getpixel((gx0 - 60, cy))
+    x0 = gx0
+    while x0 > gx0 - 60 and C.diff(tip.getpixel((x0, cy)), card) > 6: x0 -= 1
+    x1 = gx1
+    while x1 < gx1 + 60 and C.diff(tip.getpixel((x1, cy)), card) > 6: x1 += 1
+    y0 = gy0
+    while y0 > gy0 - 60 and C.diff(tip.getpixel((cx, y0)), card) > 6: y0 -= 1
+    y1 = gy1
+    while y1 < gy1 + 60 and C.diff(tip.getpixel((cx, y1)), card) > 6: y1 += 1
+    r = max(8, (x1 - x0) // 4)
+    pb = C.shape_clean(tip, (x0, y0, x1 + 1, y1 + 1), r).convert('RGBA'); pb.putalpha(C.rmask(pb.width, pb.height, r))
+    pill = C.shape_clean(tip, cfg['1']['pill'], 38).convert('RGBA'); pill.putalpha(C.rmask(pill.width, pill.height, pill.height // 2))
+    # на экране: P у правого края на 44 % высоты (палец потом тянет её ниже), полоска на её месте, правым краем к краю
+    P = lambda b: [round(b[0] / 10.8, 2), round(b[1] / 24, 2), round(b[2] / 10.8, 2), round(b[3] / 24, 2)]
+    py = fy0 - 40 - 300 - int(pb.height * 1.25);  # P после перетаскивания (на 300 px ниже) встаёт над полем ввода, не на кнопку отправки
+    bw, bh = int(pb.width * 1.25), int(pb.height * 1.25)
+    pbox = [1080 - 20 - bw, py, 1080 - 20, py + bh]
+    lw, lh = int(pill.width * 1.25), int(pill.height * 1.25); ly = py + 300 + (bh - lh) // 2
+    lbox = [1080 - 20 - lw, ly, 1080 - 20, ly + lh]
+    return ({'e': empty, 't': text, 'p': pb.resize((bw, bh), Image.LANCZOS), 'l': pill.resize((lw, lh), Image.LANCZOS)},
+            {'text': P(tb), 'p': P(pbox), 'pill': P(lbox), 'drag': round(300 / 24, 2)})
+
+
 data = {}
 for lang in LANGS:
     cfg = json.load(open(os.path.join(V2, 'layout.json')))
@@ -69,16 +136,21 @@ for lang in LANGS:
     if not has_pill: print('нет полоски записи в чате, без неё:', lang)
     for theme in ('light', 'dark'):
         shot = lambda n: Image.open(os.path.join(V2, 'shots', f'{lang}_{theme}_{n}.png')).convert('RGB')
+        ims, pos = live(lang, theme, cfg); d['live'] = pos
+        ims['e'].resize((SCR_W, SCR_W * 2400 // 1080), Image.LANCZOS).save(
+            os.path.join(OUT, lang, f'{theme}-1.webp'), 'WEBP', quality=88, method=6)
+        for k in ('t', 'p', 'l'):
+            im = ims[k]; im.resize((round(im.width * .75), round(im.height * .75)), Image.LANCZOS).save(
+                os.path.join(OUT, lang, f'{theme}-1{k}.webp'), 'WEBP', quality=90, method=6)
         for n in CHAPTERS:
             c = cfg[str(n)]; scr = C.fixbar(shot(n))
             assert scr.size == (1080, 2400), (lang, theme, n, scr.size)
             if n in (2, 6): scr = C.grey_gear(scr, shot(3))
             if n == 6:  # перевод: на экране настройки, выноски из чата: полоска RU→EN и поле с переводом
                 chat = C.clean_send(C.fixbar(shot('6chat')))
-                pill = C.pill_clean(chat, c['pill']); f = c['field']
-                x1 = 1080 - 40; y1 = f[1] - 70  # полоска справа над полем, как на скриншоте магазина
+                pill = C.pill_clean(chat, c['pill']).convert('RGBA'); pill.putalpha(C.rmask(pill.width, pill.height, pill.height // 2))
+                f = c['field']; x1 = 1080 - 44; y1 = f[1] - 36  # справа над полем, как на скриншоте магазина
                 pops = [(f, chat.crop(tuple(f)))]
-                # в снимке чата бывает не полоска записи, а кнопка P (fr, pl на 09.12): левая половина однотонная, полоску не ставим
                 if has_pill: pops.insert(0, ([x1 - pill.width, y1 - pill.height, x1, y1], pill))
             elif 'cards' in c:
                 pops = [(it['box'], scr.crop(tuple(it['box']))) for it in c['cards']]

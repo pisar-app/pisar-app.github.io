@@ -519,22 +519,38 @@ html.tour-first .hero{display:none}
 .tour-t h2 .badge.pro{vertical-align:.35em;margin-right:4px}
 .tour-t p{margin:8px 0 0;color:var(--muted);font-size:clamp(15px,2vw,18px)}
 .tour-stage{position:relative;flex:1 1 0;min-height:0;width:100%;max-width:980px;display:flex;justify-content:center;align-items:center}
-.tour-phone,.tour-live{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.tour-phone{position:relative;flex:none;height:var(--phh,min(100%,640px,calc((100vw - 124px) * 2.222)));aspect-ratio:1080/2400;padding:5px;border-radius:32px;border:3px solid transparent;box-sizing:border-box;
-  background:linear-gradient(#030306,#030306) padding-box,linear-gradient(140deg,#f1e9ff 0%,#a68bff 18%,#5b3df5 38%,#21155e 55%,#7d5cff 74%,#ffb3e6 90%,#fff 100%) border-box;
-  box-shadow:0 40px 90px -30px rgba(91,61,245,.7),0 0 0 1px rgba(255,255,255,.25)}
-.tour-live{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none}
-.tour-live .stage{flex:none;margin:0;transform:scale(var(--ls,1))}
-.tour.c0 .tour-phone{opacity:0;transform:scale(.92)}
-.tour:not(.c0) .tour-live{opacity:0;transform:scale(1.06)}
+.tour-phone{position:relative;flex:none;height:var(--phh,min(100%,640px,calc((100vw - 124px) * 2.222)));aspect-ratio:1080/2400;box-sizing:content-box;
+  --bz:calc(var(--phh,600px) * .014);--rad:calc(var(--phh,600px) * .072);padding:var(--bz);border-radius:var(--rad);border:1.5px solid transparent;
+  background:linear-gradient(#050507,#050507) padding-box,linear-gradient(150deg,#9a9aa8 0%,#2b2b33 22%,#4a4a55 48%,#1d1d23 70%,#8c8c99 100%) border-box;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06),0 60px 110px -40px var(--tg,#7d5cff),0 34px 60px -26px rgba(0,0,0,.55);transition:box-shadow .8s ease}
+.tour-phone::before,.tour-phone::after{content:"";position:absolute;right:calc(-1.5px - 3px);width:3px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#2b2b33,#7c7c88 60%,#3a3a44)}
+.tour-phone::before{top:19%;height:6.5%}.tour-phone::after{top:29%;height:12%}
+.tour-scr::after{content:"";position:absolute;z-index:6;top:1.05%;left:50%;width:3.4%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#3a4466 0 14%,#0c0d14 34%,#000 70%);box-shadow:0 0 0 1.5px #111}
 .tour-scr{position:relative;width:100%;height:100%}
 .tour-ch{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .tour-ch.on{opacity:1;visibility:visible;transition:opacity .45s ease}
-.tour-img{display:block;width:100%;height:100%;border-radius:24px;background:#12142e;transform:scale(1.035);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.tour-img{display:block;width:100%;height:100%;border-radius:calc(var(--rad,32px) - var(--bz,8px));background:#12142e;transform:scale(1.035);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .tour-ch.on .tour-img{transform:none}
 .tour-pop{position:absolute;border-radius:12px;opacity:0;transform:none;box-shadow:0 0 0 rgba(10,8,40,0)}
 .tour-ch.on .tour-pop{opacity:1;transform:var(--to,none);box-shadow:0 22px 44px -10px rgba(10,8,40,.6);
   transition:opacity .2s ease calc(.35s + var(--d,0s)),transform .75s cubic-bezier(.25,1.35,.4,1) calc(.5s + var(--d,0s)),box-shadow .75s ease calc(.5s + var(--d,0s))}
+/* глава 1: палец тянет P вниз (окошко двигается), касание → полоска записи, касание ✓ → текст в поле */
+.tour-dict .lv-t,.tour-dict .lv-l,.tour-dict .lv-p{position:absolute;opacity:0}
+.tour-dict .lv-p{opacity:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.tour-dict .lv-l{transform-origin:100% 50%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.tour-dict .lv-f{position:absolute;top:var(--fy0);width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.55) 0 45%,rgba(255,255,255,.18) 46% 100%);box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 4px 14px rgba(0,0,0,.25)}
+.tour-ch.on.tour-dict .lv-p{animation:lvP 9s cubic-bezier(.45,0,.25,1) .3s infinite}
+.tour-ch.on.tour-dict .lv-f{animation:lvF 9s cubic-bezier(.45,0,.25,1) .3s infinite}
+.tour-ch.on.tour-dict .lv-f2{animation-name:lvF2}
+.tour-ch.on.tour-dict .lv-l{animation:lvL 9s ease .3s infinite}
+.tour-ch.on.tour-dict .lv-t{animation:lvT 9s ease .3s infinite}
+@keyframes lvP{0%,12%{top:var(--y0);opacity:1;transform:none}10%{transform:scale(.94)}26%,96%{top:var(--y1)}26%{transform:none}35%{transform:scale(.9);opacity:1}40%,73%{opacity:0;transform:scale(.6)}79%,92%{opacity:1;transform:none}100%{top:var(--y0);opacity:1}}
+@keyframes lvF{0%,4%{opacity:0;top:var(--fy0);transform:scale(1.3)}8%,12%{opacity:1;top:var(--fy0);transform:scale(1)}10%{transform:scale(.85)}26%{opacity:1;top:var(--fy1);transform:scale(.85)}29%{opacity:0;top:var(--fy1);transform:scale(1.2)}31%{opacity:0;top:var(--fy1);transform:scale(1.3)}34%{opacity:1;top:var(--fy1);transform:scale(1)}37%{opacity:1;transform:scale(.8)}41%,100%{opacity:0;top:var(--fy1);transform:scale(1.3)}}
+@keyframes lvF2{0%,66%{opacity:0;transform:scale(1.3)}70%{opacity:1;transform:scale(1)}73%{opacity:1;transform:scale(.8)}77%,100%{opacity:0;transform:scale(1.3)}}
+@keyframes lvL{0%,37%{opacity:0;transform:scale(.35)}42%{opacity:1;transform:scale(1.04)}45%,73%{opacity:1;transform:none}76%{opacity:1;transform:scale(.97)}79%,100%{opacity:0;transform:scale(.6)}}
+@keyframes lvT{0%,75%{opacity:0;transform:translateY(8px);filter:blur(4px)}81%,94%{opacity:1;transform:none;filter:none}99%,100%{opacity:0}}
 .tour-rail{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px}
 .tour-dots{display:flex;flex-direction:column;padding:7px 0;border-radius:999px;background:var(--chip);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .tour-dots button,.tour-play{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -554,7 +570,8 @@ html.tour-first .hero{display:none}
 .tour-foot .sb-row{gap:6px;flex-wrap:nowrap}
 @media (min-width:700px){.tour-foot .sbadges{flex-direction:row;justify-content:center;gap:14px}.tour-foot .sbtn.soon{width:140px;height:48px}.tour-rail{right:max(0px,calc(50% - 330px))}}
 @media (prefers-reduced-motion:reduce){
-.tour-t,.tour-ch,.tour-img,.tour-ch.on .tour-pop,.tour-phone,.tour-live{transition:opacity .2s ease}
+.tour-t,.tour-ch,.tour-img,.tour-ch.on .tour-pop{transition:opacity .2s ease}
+.tour-dict *{animation:none!important}.tour-dict .lv-t,.tour-dict .lv-p{opacity:1}
 .tour-t{filter:none;transform:none}.tour-img{transform:none}.tour-ch.on .tour-pop{transform:none}
 }
 </style>
@@ -649,15 +666,14 @@ html.tour-first .hero{display:none}
     </div>
     <div class="tour-stage">
       <div class="tour-phone"><div class="tour-scr">
-      <div class="tour-ch on"></div>
+      <div class="tour-ch on tour-dict" style="--y0:32.33%;--y1:44.83%;--fy0:35.185%;--fy1:47.69%"><img class="tour-img" data-src="/assets/tour/en/@-1.webp" alt=""><img class="lv-t" data-src="/assets/tour/en/@-1t.webp" alt="" style="left:10.93%;top:52.46%;width:63.14%;height:9.62%"><img class="lv-l" data-src="/assets/tour/en/@-1l.webp" alt="" style="left:61.76%;top:45.71%;width:36.39%;height:3.96%"><img class="lv-p" data-src="/assets/tour/en/@-1p.webp" alt="" style="left:85.46%;top:32.33%;width:12.69%;height:5.71%"><i class="lv-f" style="left:91.81%"></i><i class="lv-f lv-f2" style="left:93.75%;top:47.69%"></i></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/en/@-2.webp" alt=""><img class="tour-pop" data-src="/assets/tour/en/@-2-0.webp" alt="" style="left:4.07%;top:16.83%;width:91.95%;height:21.88%"><img class="tour-pop" data-src="/assets/tour/en/@-2-1.webp" alt="" style="left:2.22%;top:54.92%;width:95.56%;height:3.00%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/en/@-5.webp" alt=""><img class="tour-pop" data-src="/assets/tour/en/@-5-0.webp" alt="" style="left:4.07%;top:48.54%;width:91.95%;height:21.88%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/en/@-3.webp" alt=""><img class="tour-pop" data-src="/assets/tour/en/@-3-0.webp" alt="" style="left:4.07%;top:49.0%;width:91.95%;height:14.29%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/en/@-4.webp" alt=""><img class="tour-pop" data-src="/assets/tour/en/@-4-0.webp" alt="" style="left:4.07%;top:35.62%;width:91.95%;height:16.71%"></div>
-      <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/en/@-6.webp" alt=""><img class="tour-pop" data-src="/assets/tour/en/@-6-0.webp" alt="" style="left:53.98%;top:47.71%;width:42.32%;height:3.54%"><img class="tour-pop" data-src="/assets/tour/en/@-6-1.webp" alt="" style="left:0.0%;top:54.17%;width:100.00%;height:8.75%"></div>
+      <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/en/@-6.webp" alt=""><img class="tour-pop" data-src="/assets/tour/en/@-6-0.webp" alt="" style="left:53.61%;top:49.12%;width:42.32%;height:3.55%"><img class="tour-pop" data-src="/assets/tour/en/@-6-1.webp" alt="" style="left:0.0%;top:54.17%;width:100.00%;height:8.75%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/en/@-7.webp" alt=""><img class="tour-pop" data-src="/assets/tour/en/@-7-0.webp" alt="" style="left:4.07%;top:27.21%;width:91.95%;height:11.54%"></div>
       </div></div>
-      <div class="tour-live"></div>
       <div class="tour-rail">
         <div class="tour-dots"><button type="button" aria-label="Chapter 1: Speak. Pisar types."><i></i></button><button type="button" aria-label="Chapter 2: Your voice stays on your phone"><i></i></button><button type="button" aria-label="Chapter 3: Your own dictionary"><i></i></button><button type="button" aria-label="Chapter 4: Voice messages to text"><i></i></button><button type="button" aria-label="Chapter 5: Text from images"><i></i></button><button type="button" aria-label="Chapter 6: Speak English"><i></i></button><button type="button" aria-label="Chapter 7: Clipboard at hand"><i></i></button></div>
         <button type="button" class="tour-play" data-play="Play" data-pause="Pause" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3.2v9.6L12.6 8z"/><path class="i-pause" d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z"/></svg></button>
@@ -953,7 +969,7 @@ html.tour-first .hero{display:none}
   if(q.get('f')){render(fr[q.get('f')]||4600);return}
   if(q.get('manual'))return;
   var start=performance.now();
-  (function loop(now){render(now-start);requestAnimationFrame(loop)})(start);
+  (function loop(now){if(document.documentElement.classList.contains('tour-first'))return;render(now-start);requestAnimationFrame(loop)})(start);  /* шапка скрыта туром: не крутим зря */
 })();
 </script>
 <script>
@@ -982,12 +998,11 @@ html.tour-first .hero{display:none}
   var dk=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement;
   var q=function(s){return [].slice.call(t.querySelectorAll(s))};
   var heads=q('.tour-t'),chs=q('.tour-ch'),dots=q('.tour-dots button'),play=t.querySelector('.tour-play'),scr=t.querySelector('.tour-scr');
-  var live=t.querySelector('.tour-live'),stageBox=t.querySelector('.tour-stage'),foot=t.querySelector('.tour-foot');
-  var hero=document.querySelector('.hero'),stage=hero&&hero.querySelector('.stage');
+  var stageBox=t.querySelector('.tour-stage'),foot=t.querySelector('.tour-foot');
+  var hero=document.querySelector('.hero');
   var N=chs.length,cur=-1,raf=0,timer=0,got=[];
   var COL=['#7d5cff','#6b5cff','#3d8bff','#a25cff','#ff6fae','#22b3a0','#f5a524'];
   t.querySelector('.tour-pin').insertAdjacentHTML('afterbegin','<div class="tour-glow" aria-hidden="true"></div>');
-  if(stage)live.appendChild(stage);
   var sb=hero&&hero.querySelector('.sbadges');if(sb)foot.appendChild(sb);  /* строка «бесплатно» уже подписью первой главы */
   root.classList.add('tour-first');t.classList.add('on');
   function theme(){var a=root.getAttribute('data-theme');return a==='dark'||(a!=='light'&&dk.matches)?'dark':'light'}
@@ -996,19 +1011,18 @@ html.tour-first .hero{display:none}
     chs[i].querySelectorAll('img').forEach(function(m){var s=m.getAttribute('data-src').replace('@',th);if(m.getAttribute('src')!==s)m.src=s});
   }
   function reload(){got.forEach(function(v,i){if(v)load(i)})}
-  function lay(){  /* высота заголовка — по самой длинной главе; телефон диктовки 340×560 — в место между заголовком и значками */
+  function lay(){  /* высота заголовка — по самой длинной главе; телефон — в место между заголовком и значками */
     var th=0;heads.forEach(function(e){th=Math.max(th,e.offsetHeight)});t.style.setProperty('--th',th+'px');
-    var r=stageBox.getBoundingClientRect();t.style.setProperty('--phh',Math.round(Math.max(200,Math.min(r.height,640,(root.clientWidth-124)*2.222)))+'px');
-    if(!stage)return;
-    var k=Math.min(1.08,(r.height-6)/564,(Math.min(r.width,innerWidth)-100)/340);live.style.setProperty('--ls',Math.max(.5,k).toFixed(3));
+    var r=stageBox.getBoundingClientRect();t.style.setProperty('--phh',Math.round(Math.max(200,Math.min((r.height-14)/1.028,640,(root.clientWidth-130)*2.222)))+'px');  /* + рамка 1,4 % с каждой стороны */
   }
   function fit(i){  /* выноска растёт из своего места на экране и встаёт по центру, не заходя на шкалу */
     var r=scr.getBoundingClientRect(),rail=t.querySelector('.tour-rail').getBoundingClientRect(),vw=root.clientWidth;
     var L=Math.max(16,r.left-(rail.left-8-r.right)),R=Math.min(rail.left-8,vw-16),cx=(L+R)/2;
     chs[i].querySelectorAll('.tour-pop').forEach(function(m,k){
       var x=r.left+r.width*parseFloat(m.style.left)/100,w=r.width*parseFloat(m.style.width)/100;
-      var s=Math.max(1.04,Math.min(1.5,(R-L)/w));
-      m.style.setProperty('--to','translateX('+Math.round(cx-(x+w/2))+'px) scale('+s.toFixed(3)+')');
+      var s=Math.max(1.04,Math.min(1.5,(R-L)/w)),dx=cx-(x+w/2);
+      if(w<r.width*.6){s=Math.min(1.3,(R-L)/w);dx=Math.min(R,r.right+12)-w*s/2-(x+w/2)}  /* узкая плашка (полоска записи) остаётся у правого края, как в приложении */
+      m.style.setProperty('--to','translateX('+Math.round(dx)+'px) scale('+s.toFixed(3)+')');
       m.style.setProperty('--d',(k*.18)+'s');
     });
   }
@@ -1029,12 +1043,17 @@ html.tour-first .hero{display:none}
   function tick(){raf=0;head();var r=t.getBoundingClientRect(),sp=span();if(!(sp>0))return;var x=Math.min(Math.max(-r.top/sp,0),.9999)*N,i=Math.floor(x);set(i,x-i)}
   function onScroll(){if(!raf)raf=requestAnimationFrame(tick)}
   function go(i){var top=t.getBoundingClientRect().top+scrollY;scrollTo({top:Math.round(top+(i+.08)/N*span()),behavior:'smooth'})}
-  function stop(){if(!timer)return;clearTimeout(timer);timer=0;t.classList.remove('playing');play.setAttribute('aria-label',play.getAttribute('data-play'))}
-  function next(){timer=setTimeout(function(){if(cur>=N-1)stop();else{go(cur+1);next()}},cur===0?7000:3200)}  /* диктовка идёт дольше */
-  function start(){
-    var r=t.getBoundingClientRect();
-    if(cur>=N-1||r.top>1||r.bottom<innerHeight)go(0);
-    t.classList.add('playing');play.setAttribute('aria-label',play.getAttribute('data-pause'));next();
+  function stop(){if(!timer)return;cancelAnimationFrame(timer);timer=0;t.classList.remove('playing');play.setAttribute('aria-label',play.getAttribute('data-play'))}
+  function start(){  /* ▶: страница сама плавно едет по главам (диктовка 9 с, остальные по 4 с), полоска главы заполняется */
+    var r=t.getBoundingClientRect(),top=r.top+scrollY,sp=span(),x=Math.min(Math.max(-r.top/sp,0),.9999)*N;
+    if(cur>=N-1&&x>N-.15||r.top>1||r.bottom<innerHeight)x=0;
+    var last=performance.now();
+    t.classList.add('playing');play.setAttribute('aria-label',play.getAttribute('data-pause'));
+    (function step(now){
+      var dt=Math.min(now-last,64);last=now;x+=dt/(x<1?9000:4000);
+      if(x>=N-.02){x=N-.02;scrollTo({top:Math.round(top+x/N*sp),behavior:'instant'});timer=1;stop();return}
+      scrollTo({top:Math.round(top+x/N*sp),behavior:'instant'});timer=requestAnimationFrame(step);
+    })(last);
   }
   play.addEventListener('click',function(){timer?stop():start()});
   dots.forEach(function(d,i){d.addEventListener('click',function(){stop();go(i)})});
@@ -1046,6 +1065,7 @@ html.tour-first .hero{display:none}
   addEventListener('resize',function(){lay();if(cur>=0)fit(cur)});
   new MutationObserver(reload).observe(root,{attributes:true,attributeFilter:['data-theme']});
   if(dk.addEventListener)dk.addEventListener('change',reload);
+  if(window.ResizeObserver)new ResizeObserver(function(){head()}).observe(document.body);  /* подсказка о языке появляется позже и сдвигает шапку */
   lay();tick();addEventListener('load',function(){lay();if(cur>=0)fit(cur)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
 })();
 </script>

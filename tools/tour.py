@@ -1,7 +1,8 @@
 # «Тур» — первый экран главной на всех ширинах: телефон закреплён, при листании меняются главы. Заголовок главы
 # перетекает через размытие, экран меняется, выноска выпрыгивает из экрана крупнее; справа шкала глав и кнопка ▶
-# (листает главы сама). Глава 1 — живая диктовка: заголовок и подпись берутся из шапки (h1 и .note), телефон с
-# анимацией и значки магазинов скрипт переносит из шапки в раздел. Картинки и подписи: assets/tour/<яз>/, tools/tour_data.json (делает tools/tour_shots.py).
+# (листает главы сама). Глава 1 — живая диктовка: заголовок и подпись берутся из шапки (h1 и .note).
+# Глава 1 — живая диктовка на настоящих снимках: палец тянет кнопку P, касание, полоска записи, ✓, текст в поле;
+# значки магазинов скрипт переносит из шапки в раздел. Картинки и подписи: assets/tour/<яз>/, tools/tour_data.json (делает tools/tour_shots.py).
 # Разметка ставится между <!-- tour --> и <!-- /tour --> в index.html: русская здесь (python3 tools/tour.py .),
 # другие языки собирает intl.py через fill(). Стили и скрипт внутри index.html (.tour).
 import os, re, sys, json, html
@@ -25,7 +26,16 @@ H1 = re.compile(r'<div class="hero">[\s\S]*?<h1>(.*?)</h1>[\s\S]*?<p class="note
 def block(lang, h1, note):
     L = D['langs'][lang]; play, pause, ch = UI[lang]; e = html.escape
     heads = [f'<div class="tour-t on"><h2>{h1}</h2><p>{note}</p></div>']
-    screens = ['<div class="tour-ch on"></div>']
+    lv = L['live']; P = lambda b: f'left:{b[0]}%;top:{b[1]}%;width:{b[2] - b[0]:.2f}%;height:{b[3] - b[1]:.2f}%'
+    pb, lb = lv['p'], lv['pill']; dy = lv['drag']
+    cx, cy = (pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2; kx, ky = lb[2] - (lb[3] - lb[1]) * 2400 / 1080 / 2, (lb[1] + lb[3]) / 2
+    # глава 1, живая диктовка на настоящих экранах: палец тянет кнопку P вниз, касание, полоска записи, ✓, текст в поле
+    screens = [f'<div class="tour-ch on tour-dict" style="--y0:{pb[1]}%;--y1:{pb[1] + dy:.2f}%;--fy0:{cy}%;--fy1:{cy + dy:.2f}%">'
+               f'<img class="tour-img" data-src="/assets/tour/{lang}/@-1.webp" alt="">'
+               f'<img class="lv-t" data-src="/assets/tour/{lang}/@-1t.webp" alt="" style="{P(lv["text"])}">'
+               f'<img class="lv-l" data-src="/assets/tour/{lang}/@-1l.webp" alt="" style="{P(lb)}">'
+               f'<img class="lv-p" data-src="/assets/tour/{lang}/@-1p.webp" alt="" style="{P(pb)}">'
+               f'<i class="lv-f" style="left:{cx:.2f}%"></i><i class="lv-f lv-f2" style="left:{kx:.2f}%;top:{ky:.2f}%"></i></div>']
     dots = [f'<button type="button" aria-label="{ch} 1: {e(re.sub("<[^>]+>", " ", h1))}"><i></i></button>']
     for i, n in enumerate(D['chapters'], 1):
         title, sub = L['caps'][str(n)]; on = ''
@@ -46,7 +56,6 @@ def block(lang, h1, note):
       <div class="tour-phone"><div class="tour-scr">
       {nl.join(screens)}
       </div></div>
-      <div class="tour-live"></div>
       <div class="tour-rail">
         <div class="tour-dots">{''.join(dots)}</div>
         <button type="button" class="tour-play" data-play="{e(play)}" data-pause="{e(pause)}" aria-label="{e(play)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3.2v9.6L12.6 8z"/><path class="i-pause" d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z"/></svg></button>
