@@ -141,8 +141,8 @@ section.ahead{padding-bottom:calc(var(--sec-y) / 2)}
 .pdoc h2:first-child{margin-top:0}
 .legal main h1{margin-bottom:var(--sub-y)}
 
-/* длинные слова (немецкий, болгарский) в заголовках и карточках переносятся, а не вылезают за край */
-h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+/* заголовки и карточки без автопереносов с дефисом (09.12); слово длиннее строки всё равно не вылезает за край */
+h1,h2,h3,.card,.fcard{overflow-wrap:break-word;hyphens:manual}
 /* подвал отступает от последней секции так же, как секции между собой */
 footer{padding-top:var(--sec-y)}
 /* лишние поля в конце блоков: последний абзац без нижнего поля, блок «Попробуйте» и низ статей по общей сетке */
