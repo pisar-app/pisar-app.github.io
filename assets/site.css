@@ -108,10 +108,16 @@ a.sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .getbtn{transition:transform .15s,background .15s,opacity .2s}
 header.hd.dl-on .getbtn{opacity:0;pointer-events:none}
 
-/* Соцсети в подвале (tools/i18n.py SOCIAL, social_row): значки цветом текста подвала */
-.fsoc{margin-top:18px}
-.fsoc span{display:block;font-size:13.5px;margin-bottom:8px}
-.fsoc-row{display:flex;flex-wrap:wrap;gap:8px}
-.fcols nav .fsoc-row a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--muted);transition:color .15s,border-color .15s,transform .15s}
-.fcols nav .fsoc-row a:hover{color:var(--fg);border-color:var(--fg);transform:translateY(-1px)}
-.fsoc-row svg{width:18px;height:18px;display:block}
+/* Соцсети в подвале (tools/i18n.py SOCIAL, social_row): кнопки 44 px в фирменных цветах */
+.fsoc{margin-top:20px}
+.fsoc span{display:block;font-size:14px;font-weight:600;color:var(--fg);margin-bottom:10px}
+.fsoc-row{display:flex;flex-wrap:wrap;gap:6px}
+.fcols nav .fsoc-row a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;color:#fff;transition:transform .15s,filter .15s}
+.fcols nav .fsoc-row a:hover{color:#fff;transform:translateY(-2px);filter:brightness(1.1)}
+.fsoc-row svg{width:24px;height:24px;display:block}
+.fcols nav .fsoc-row a.s-vk{background:#0077FF}
+.fcols nav .fsoc-row a.s-youtube{background:#FF0000}
+.fcols nav .fsoc-row a.s-tiktok,.fcols nav .fsoc-row a.s-tiktok:hover{background:var(--fg);color:var(--bg)}
+.fcols nav .fsoc-row a.s-rutube{background:#100943;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.fsoc-row .s-rutube .p1{fill:#ED143B}
+.fsoc-row .s-youtube svg,.fsoc-row .s-rutube svg{width:20px;height:20px}

@@ -67,7 +67,9 @@ def header(root, lang, pid):
     btn = ('#notify', s('notify')) if is_mac(pid) else (('#download' if pid == '' else link(root, lang, '') + '#download'), s('get'))
     if not is_mac(pid):
         links = f'<a class="mget" href="{btn[0]}">{btn[1]}</a>' + links
-    return f'''<header class="hd" data-lang="{lang}">
+    # главная: «Скачать» скрыта с первого кадра (кнопки магазинов на экране), site.js показывает её после прокрутки
+    cls = 'hd dl-on' if pid == '' and not is_mac(pid) else 'hd'
+    return f'''<header class="{cls}" data-lang="{lang}">
   <div class="wrap hd-bar">
     <a class="logo" href="{link(root, lang, '')}"><img src="/assets/icon.png" alt=""><span class="lt">{s('brand')}</span></a>
     {tabs(root, lang, pid, s)}
