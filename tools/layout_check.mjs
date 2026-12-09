@@ -216,6 +216,8 @@ async function coverCheck() {
     const own = [...e.childNodes].filter(c => c.nodeType === 3 && c.textContent.trim());
     if (own.length && !e.matches(INTER)) { const p = []; for (const c of own) { const g = document.createRange(); g.selectNodeContents(c);
       for (const q of g.getClientRects()) if (q.width > 4) p.push([q.left + q.width / 2, q.top + q.height / 2], [q.left + 2, q.top + q.height / 2], [q.right - 2, q.top + q.height / 2]); } return p; }
+    const rs = [...e.getClientRects()].filter(q => q.width > 4);  // ссылка в тексте на две строки: каждая строка отдельно, пустое место рядом не в счёт
+    if (rs.length > 1) return rs.map(q => [q.left + q.width / 2, q.top + q.height / 2]);
     const r = e.getBoundingClientRect(), p = [[.5, .5], [.25, .25], [.75, .25], [.25, .75], [.75, .75]].map(([a, b]) => [r.left + r.width * a, r.top + r.height * b]);
     if (e.matches('img.tour-pop')) for (let x = r.left + 3; x < r.right - 2; x += 2) for (const b of [.3, .5, .7]) p.push([x, r.top + r.height * b]);  // выноска: частая сетка, узкие полосы тоже ловятся
     return p; };
