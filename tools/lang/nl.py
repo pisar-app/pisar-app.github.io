@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Privacy bij Pisar: spraak wordt op de telefoon herkend, geluid en tekst gaan er niet vandaan. Wat er online gaat en wanneer.',
     'terms_title': 'Gebruiksvoorwaarden · Pisar',
     'terms_desc': 'Gebruiksvoorwaarden van Pisar: de licentieovereenkomst voor de app.',
+    'features_title': 'Alle functies · Pisar',
+    'features_desc': 'Wat gratis dicteren in Pisar kan: 24 talen, leestekens en hoofdletters vanzelf, woordenlijst voor namen, stopwoorden weg, dicteren vanuit snelle instellingen, zoeken in je dictaten.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': 'Leuk! Ik zet meteen water op, tot zo',
     'chat_ph': 'Bericht',
     'words': '{n} woorden',
+    'b3_h2': 'Beter dan de microfoon van je toetsenbord',
+    'b3_1h': '<h3>Werkt zonder internet</h3>', 'b3_1p': 'In de metro, in het vliegtuig, buiten de stad. Spraak wordt op je telefoon herkend en gaat nergens heen.',
+    'b3_2h': 'Lange tekst zonder pauzes', 'b3_2p': 'Praat zo lang als je wilt, zonder te stoppen. Leestekens en hoofdletters zet Pisar zelf.',
+    'b3_3h': 'Met elk toetsenbord', 'b3_3p': 'Samsung, SwiftKey, Gboard. Je hoeft geen ander toetsenbord te nemen: de P-knop verschijnt naast elk veld.',
+    'all_link': 'Alle functies →',
     'f_h2': 'Praten gaat sneller dan typen',
     'f1_h': '<h3>Werkt zonder internet</h3>', 'f1_p': 'In de metro, in het vliegtuig, op de camping. Spraak wordt op de telefoon zelf herkend.',
     'f2_h': 'In elke app', 'f2_p': 'Messenger, mail, notities, zoeken: de tekst komt waar de cursor staat. Je hoeft geen ander toetsenbord te kiezen.',

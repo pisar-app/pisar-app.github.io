@@ -17,7 +17,6 @@ UI = {  # подписи кнопок для экранных читалок: «
     'pt': ('Reproduzir', 'Pausar', 'Capítulo'), 'pl': ('Odtwórz', 'Pauza', 'Rozdział'),
     'nl': ('Afspelen', 'Pauze', 'Hoofdstuk'), 'bg': ('Пусни', 'Пауза', 'Глава'),
 }
-PRO = '<span class="badge pro"><span class="mi">lock</span>Pro</span> '
 
 
 H1 = re.compile(r'<div class="hero">[\s\S]*?<h1>(.*?)</h1>[\s\S]*?<p class="note">(.*?)</p>')
@@ -31,7 +30,7 @@ def block(lang, h1, note):
     dots = [f'<button type="button" aria-label="{ch} 1: {e(re.sub("<[^>]+>", " ", h1))}"><i></i></button>']
     for i, n in enumerate(D['chapters'], 1):
         title, sub = L['caps'][str(n)]; on = ''
-        heads.append(f'<div class="tour-t{on}"><h2>{PRO if n in D["pro"] else ""}{e(title)}</h2><p>{e(sub)}</p></div>')
+        heads.append(f'<div class="tour-t{on}"><h2>{e(title)}</h2><p>{e(sub)}</p></div>')  # без значка Pro: он только в блоке Pro ниже
         pops = ''.join(
             f'<img class="tour-pop" data-src="/assets/tour/{lang}/@-{n}-{k}.webp" alt="" '
             f'style="left:{x0}%;top:{y0}%;width:{x1 - x0:.2f}%;height:{y1 - y0:.2f}%">'

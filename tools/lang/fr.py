@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Confidentialité de Pisar : la voix est reconnue sur le téléphone, le son et le texte n’en sortent pas. Ce qui passe par Internet, et quand.',
     'terms_title': 'Conditions d’utilisation · Pisar',
     'terms_desc': 'Conditions d’utilisation de Pisar : contrat de licence de l’appli.',
+    'features_title': 'Toutes les fonctions · Pisar',
+    'features_desc': 'Ce que fait la dictée gratuite de Pisar : 24 langues, ponctuation et majuscules toutes seules, dictionnaire de noms, suppression des mots de remplissage, dictée depuis les réglages rapides, recherche dans les dictées.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': 'Super ! Je mets l’eau à chauffer, je t’attends',
     'chat_ph': 'Message',
     'words': '{n} mots',
+    'b3_h2': 'Mieux que le micro du clavier',
+    'b3_1h': '<h3>Fonctionne sans Internet</h3>', 'b3_1p': 'Dans le métro, en avion, à la campagne. La voix est reconnue sur le téléphone et ne part nulle part.',
+    'b3_2h': 'Un long texte sans pause', 'b3_2p': 'Parlez aussi longtemps que vous voulez, sans vous arrêter. Pisar met lui-même la ponctuation et les majuscules.',
+    'b3_3h': 'Avec n’importe quel clavier', 'b3_3p': 'Samsung, SwiftKey, Gboard. Pas besoin de changer de clavier : le bouton P apparaît à côté de chaque champ.',
+    'all_link': 'Toutes les fonctions →',
     'f_h2': 'Parler va plus vite que taper',
     'f1_h': '<h3>Fonctionne sans Internet</h3>', 'f1_p': 'Dans le métro, en avion, à la campagne. La voix est reconnue sur le téléphone même.',
     'f2_h': 'Dans toutes les applis', 'f2_p': 'Messagerie, e-mail, notes, recherche : le texte s’écrit là où est le curseur. Pas besoin de changer de clavier.',

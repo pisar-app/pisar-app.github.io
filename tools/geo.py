@@ -3,7 +3,7 @@
 # описания у правовых страниц и Pro (hreflang ставит nav.py), llms.txt и llms-full.txt. Повторный запуск ничего не меняет.
 import sys, os, re, json, html, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import nav, footer, pages
+import nav, footer, pages, features
 from i18n import socials, social_urls
 ROOT = sys.argv[1]
 SITE = 'https://pisar-app.ru'
@@ -179,6 +179,19 @@ get_ld = {"@context": "https://schema.org", "@graph": [
 os.makedirs(os.path.join(ROOT, 'get'), exist_ok=True)
 wr('get/index.html', chrome(head_add(g, meta(GET_DESC, 'Скачать Писарь', f'{SITE}/get/', 'ru') + ld_tag(get_ld)), 'get'))
 
+# ---------- /ru/features/: все возможности (раньше блок «Всё, что умеет Писарь» на главной) ----------
+FT_TITLE, FT_DESC = features.RU_META
+f = re.sub(r'<title>.*?</title>', f'<title>{FT_TITLE}</title>', rd('ru/pro/index.html'), count=1)
+f = f.replace(f'href="{SITE}/ru/pro/"', f'href="{SITE}/ru/features/"', 1).replace(' class="on" aria-current="page"', '')
+f = LD_RE.sub('', f)
+f = features.font(pages.shell(f, features.body(features.RU_H1, features.RU_SUB, features.RU_CARDS)))
+ft_ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "name": features.RU_H1, "url": f"{SITE}/ru/features/", "inLanguage": "ru", "description": FT_DESC,
+     "about": {"@id": APP_ID}, "publisher": {"@id": ORG_ID}},
+    crumbs([('Писарь', f'{SITE}/'), ('Возможности', f'{SITE}/ru/features/')])]}
+os.makedirs(os.path.join(ROOT, 'ru', 'features'), exist_ok=True)
+wr('ru/features/index.html', chrome(head_add(f, meta(FT_DESC, FT_TITLE, f'{SITE}/ru/features/', 'ru') + ld_tag(ft_ld)), 'features'))
+
 # ---------- /mac/: заглушка раздела «Писарь для Mac» ----------
 MAC_DESC = 'Писарь для Mac: скоро здесь. Это отдельное приложение для Mac со своими функциями.'
 MAC_F = {  # функции Мак-Писаря, сверены с кодом pisar-mac (чат 35): (заголовок, строка); порядок и иконки в tools/pages.py
@@ -330,7 +343,8 @@ llms = f'''# Писарь (Pisar)
 
 ## Главные страницы
 
-- [Писарь: диктовка без интернета]({SITE}/): что умеет, цены, частые вопросы
+- [Писарь: диктовка без интернета]({SITE}/): чем лучше микрофона в клавиатуре, Pro и цена, частые вопросы
+- [Все возможности]({SITE}/ru/features/): все бесплатные функции диктовки
 - [Писарь Pro]({SITE}/ru/pro/): что входит в Pro, как купить, восстановить покупку и вернуть деньги
 - [Статьи: как писать голосом]({SITE}/ru/blog/): инструкции к каждой функции и сценарии
 - [Скачать Писарь]({SITE}/get/): RuStore, скоро Xiaomi GetApps, Huawei AppGallery, Google Play
@@ -341,7 +355,7 @@ llms = f'''# Писарь (Pisar)
 
 ## Other languages
 
-''' + '\n'.join(f'- {n}: [{SITE}/{c}/]({SITE}/{c}/) · [Pisar Pro]({SITE}/{c}/pro/) · [Privacy]({SITE}/{c}/privacy/)'
+''' + '\n'.join(f'- {n}: [{SITE}/{c}/]({SITE}/{c}/) · [Features]({SITE}/{c}/features/) · [Pisar Pro]({SITE}/{c}/pro/) · [Privacy]({SITE}/{c}/privacy/)'
                 for n, c in [('English', 'en')] + [(n, c) for n, c, _ in INTL]) + f'''
 
 ## Документы
@@ -360,9 +374,10 @@ wr('llms.txt', llms)
 home_txt = text(re.search(r'<body[\s\S]*</body>', rd('index.html')).group(0))
 pro_txt = text(re.search(r'<main[\s\S]*?</main>', rd('ru/pro/index.html')).group(0)) if '<main' in rd('ru/pro/index.html') \
     else text(re.search(r'<body[\s\S]*</body>', rd('ru/pro/index.html')).group(0))
+ft_txt = text(re.search(r'<main[\s\S]*?</main>', rd('ru/features/index.html')).group(0))
 pro_txt = re.split(r'\n#+ Продавец', pro_txt)[0]  # реквизиты продавца остаются только на странице
 full = (f'# Писарь (Pisar): полный текст сайта {SITE}\n\n> {DESC}\n\n## Коротко о Писаре\n\n{FACTS_RU}\n\n## In English\n\n{FACTS_EN}{INTL_MD}\n\n'
-        f'---\n\n# Главная: {SITE}/\n\n{home_txt}\n\n---\n\n# Писарь Pro: {SITE}/ru/pro/\n\n{pro_txt}\n\n'
+        f'---\n\n# Главная: {SITE}/\n\n{home_txt}\n\n---\n\n# Все возможности: {SITE}/ru/features/\n\n{ft_txt}\n\n---\n\n# Писарь Pro: {SITE}/ru/pro/\n\n{pro_txt}\n\n'
         + ''.join(f'---\n\n# {h1}\n\nАдрес: {SITE}/ru/blog/{slug}/\n\n{body}\n\n' for slug, h1, _, body in arts))
 full = full.replace('—', ':')  # правило сайта: без длинного тире
 wr('llms-full.txt', full)

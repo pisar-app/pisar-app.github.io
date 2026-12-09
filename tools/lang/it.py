@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Privacy in Pisar: la voce viene riconosciuta sul telefono, audio e testo non ne escono. Cosa va su internet e quando.',
     'terms_title': 'Condizioni d’uso · Pisar',
     'terms_desc': 'Condizioni d’uso di Pisar: contratto di licenza dell’app.',
+    'features_title': 'Tutte le funzioni · Pisar',
+    'features_desc': 'Cosa fa la dettatura gratuita di Pisar: 24 lingue, punteggiatura e maiuscole da sole, dizionario dei nomi, elimina gli intercalari, dettatura dalle impostazioni rapide, ricerca nelle dettature.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': 'Perfetto! Metto subito la moka, ti aspetto',
     'chat_ph': 'Messaggio',
     'words': '{n} parole',
+    'b3_h2': 'Meglio del microfono della tastiera',
+    'b3_1h': '<h3>Funziona senza internet</h3>', 'b3_1p': 'In metro, in aereo, in campagna. La voce viene riconosciuta sul telefono e non va da nessuna parte.',
+    'b3_2h': 'Testo lungo senza pause', 'b3_2p': 'Parla quanto vuoi senza fermarti. Punteggiatura e maiuscole le mette Pisar.',
+    'b3_3h': 'Con qualsiasi tastiera', 'b3_3p': 'Samsung, SwiftKey, Gboard. Non serve cambiare tastiera: il pulsante P compare accanto a ogni campo.',
+    'all_link': 'Tutte le funzioni →',
     'f_h2': 'Parlare è più veloce che scrivere',
     'f1_h': '<h3>Funziona senza internet</h3>', 'f1_p': 'In metro, in aereo, in campagna. La voce viene riconosciuta direttamente sul telefono.',
     'f2_h': 'In qualsiasi app', 'f2_p': 'Messaggi, email, note, ricerca: il testo va dove c’è il cursore. Non serve cambiare tastiera.',

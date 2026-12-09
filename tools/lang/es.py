@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Privacidad en Pisar: la voz se reconoce en el teléfono, el audio y el texto no salen de él. Qué se conecta a internet y cuándo.',
     'terms_title': 'Condiciones de uso · Pisar',
     'terms_desc': 'Condiciones de uso de Pisar: contrato de licencia de la app.',
+    'features_title': 'Todas las funciones · Pisar',
+    'features_desc': 'Lo que hace el dictado gratis de Pisar: 24 idiomas, puntuación y mayúsculas solas, diccionario de nombres, quita muletillas, dictado desde los ajustes rápidos, búsqueda en tus dictados.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': '¡Genial! Ya pongo el café, te espero',
     'chat_ph': 'Mensaje',
     'words': '{n} palabras',
+    'b3_h2': 'Mejor que el micrófono del teclado',
+    'b3_1h': '<h3>Funciona sin internet</h3>', 'b3_1p': 'En el metro, en el avión, en el campo. La voz se reconoce en el teléfono y no va a ninguna parte.',
+    'b3_2h': 'Texto largo sin pausas', 'b3_2p': 'Habla todo lo que necesites sin parar. Pisar pone los signos de puntuación y las mayúsculas.',
+    'b3_3h': 'Con cualquier teclado', 'b3_3p': 'Samsung, SwiftKey, Gboard. No hace falta cambiar de teclado: el botón P aparece junto a cualquier campo.',
+    'all_link': 'Todas las funciones →',
     'f_h2': 'Hablar es más rápido que teclear',
     'f1_h': '<h3>Funciona sin internet</h3>', 'f1_p': 'En el metro, en el avión, en el pueblo. La voz se reconoce en el propio teléfono.',
     'f2_h': 'En cualquier app', 'f2_p': 'Mensajería, correo, notas, búsqueda: el texto va donde está el cursor. No hace falta cambiar de teclado.',

@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Datenschutz bei Pisar: Die Sprache wird auf dem Handy erkannt, Ton und Text verlassen es nicht. Was wann ins Internet geht.',
     'terms_title': 'Nutzungsbedingungen · Pisar',
     'terms_desc': 'Nutzungsbedingungen von Pisar: Lizenzvertrag für die App.',
+    'features_title': 'Alle Funktionen · Pisar',
+    'features_desc': 'Was das kostenlose Diktieren in Pisar kann: 24 Sprachen, Satzzeichen und Großschreibung von selbst, Wörterbuch für Namen, Füllwörter entfernen, Diktieren aus den Schnelleinstellungen, Suche in allen Diktaten.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': 'Super, ich setze gleich Wasser auf. Bis dann!',
     'chat_ph': 'Nachricht',
     'words': '{n} Wörter',
+    'b3_h2': 'Besser als das Mikrofon der Tastatur',
+    'b3_1h': '<h3>Funktioniert ohne Internet</h3>', 'b3_1p': 'In der U-Bahn, im Flugzeug, auf dem Land. Die Sprache wird direkt auf dem Handy erkannt und geht nirgendwohin.',
+    'b3_2h': 'Langer Text ohne Pausen', 'b3_2p': 'Sprechen Sie, so lange Sie wollen, ohne anzuhalten. Satzzeichen und Großschreibung setzt Pisar selbst.',
+    'b3_3h': 'Mit jeder Tastatur', 'b3_3p': 'Samsung, SwiftKey, Gboard. Die Tastatur bleibt, die Taste P erscheint neben jedem Feld.',
+    'all_link': 'Alle Funktionen →',
     'f_h2': 'Sprechen geht schneller als Tippen',
     'f1_h': '<h3>Funktioniert offline</h3>', 'f1_p': 'In der U-Bahn, im Flugzeug, auf dem Land. Die Sprache wird direkt auf dem Handy erkannt.',
     'f2_h': 'In jeder App', 'f2_p': 'Messenger, E-Mail, Notizen, Suche: Der Text steht dort, wo der Cursor ist. Die Tastatur bleibt, wie sie ist.',

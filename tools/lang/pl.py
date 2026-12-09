@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Prywatność w Pisar: mowa jest rozpoznawana na telefonie, dźwięk i tekst go nie opuszczają. Co i kiedy trafia do internetu.',
     'terms_title': 'Warunki korzystania · Pisar',
     'terms_desc': 'Warunki korzystania z Pisar: umowa licencyjna aplikacji.',
+    'features_title': 'Wszystkie funkcje · Pisar',
+    'features_desc': 'Co potrafi darmowe dyktowanie w Pisar: 24 języki, interpunkcja i wielkie litery same, słownik imion, usuwanie wtrąceń, dyktowanie z szybkich ustawień, wyszukiwanie w dyktowaniach.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': 'Super! Już nastawiam, czekam na ciebie',
     'chat_ph': 'Wiadomość',
     'words': '{n} słów',
+    'b3_h2': 'Lepszy niż mikrofon w klawiaturze',
+    'b3_1h': '<h3>Działa bez internetu</h3>', 'b3_1p': 'W metrze, w samolocie, na działce. Mowa jest rozpoznawana na telefonie i nigdzie nie wychodzi.',
+    'b3_2h': 'Długi tekst bez przerw', 'b3_2p': 'Mów, ile chcesz, bez zatrzymywania się. Interpunkcję i wielkie litery Pisar wstawia sam.',
+    'b3_3h': 'Z każdą klawiaturą', 'b3_3p': 'Samsung, SwiftKey, Gboard. Nie trzeba zmieniać klawiatury: przycisk P pojawia się przy każdym polu.',
+    'all_link': 'Wszystkie funkcje →',
     'f_h2': 'Mówienie jest szybsze niż pisanie',
     'f1_h': '<h3>Działa bez internetu</h3>', 'f1_p': 'W metrze, w samolocie, na działce. Mowa jest rozpoznawana na samym telefonie.',
     'f2_h': 'W każdej aplikacji', 'f2_p': 'Komunikator, poczta, notatki, wyszukiwarka: tekst trafia tam, gdzie kursor. Nie trzeba zmieniać klawiatury.',

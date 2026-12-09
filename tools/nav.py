@@ -17,13 +17,13 @@ def is_mac(pid):
 
 
 def menu_items(root, lang, pid, footer=False):
-    """[(ключ строки, адрес, раздел для подсветки)]. Android: на главной якоря, с других страниц /#all.
+    """[(ключ строки, адрес, раздел для подсветки)]. Android: на главной якоря (#features: «Чем лучше микрофона в клавиатуре», #faq), с других страниц /#features.
     Mac: свои пункты, якоря на блок функций и форму на той же странице. В подвале всегда Android и ссылка на Mac."""
     if is_mac(pid) and not footer:
         return [('features', '#features', None), ('notify', '#notify', None)]
     home = link(root, lang, '')
     sec = (lambda a: '#' + a) if pid == '' else (lambda a: home + '#' + a)
-    return [('features', sec('all'), None), ('pro', link(root, lang, 'pro'), 'pro'),
+    return [('features', sec('features'), None), ('pro', link(root, lang, 'pro'), 'pro'),
             ('blog', link(root, lang, 'blog'), 'blog'), ('faq', sec('faq'), None)] + \
         ([('mac', link(root, lang, 'mac'), 'mac')] if footer else [])
 

@@ -111,7 +111,8 @@ Pisar е приложение за гласово въвеждане офлай�
 
 ## Главные страницы
 
-- [Писарь: диктовка без интернета](https://pisar-app.ru/): что умеет, цены, частые вопросы
+- [Писарь: диктовка без интернета](https://pisar-app.ru/): чем лучше микрофона в клавиатуре, Pro и цена, частые вопросы
+- [Все возможности](https://pisar-app.ru/ru/features/): все бесплатные функции диктовки
 - [Писарь Pro](https://pisar-app.ru/ru/pro/): что входит в Pro, как купить, восстановить покупку и вернуть деньги
 - [Статьи: как писать голосом](https://pisar-app.ru/ru/blog/): инструкции к каждой функции и сценарии
 - [Скачать Писарь](https://pisar-app.ru/get/): RuStore, скоро Xiaomi GetApps, Huawei AppGallery, Google Play
@@ -151,15 +152,15 @@ Pisar е приложение за гласово въвеждане офлай�
 
 ## Other languages
 
-- English: [https://pisar-app.ru/en/](https://pisar-app.ru/en/) · [Pisar Pro](https://pisar-app.ru/en/pro/) · [Privacy](https://pisar-app.ru/en/privacy/)
-- Deutsch: [https://pisar-app.ru/de/](https://pisar-app.ru/de/) · [Pisar Pro](https://pisar-app.ru/de/pro/) · [Privacy](https://pisar-app.ru/de/privacy/)
-- Français: [https://pisar-app.ru/fr/](https://pisar-app.ru/fr/) · [Pisar Pro](https://pisar-app.ru/fr/pro/) · [Privacy](https://pisar-app.ru/fr/privacy/)
-- Español: [https://pisar-app.ru/es/](https://pisar-app.ru/es/) · [Pisar Pro](https://pisar-app.ru/es/pro/) · [Privacy](https://pisar-app.ru/es/privacy/)
-- Italiano: [https://pisar-app.ru/it/](https://pisar-app.ru/it/) · [Pisar Pro](https://pisar-app.ru/it/pro/) · [Privacy](https://pisar-app.ru/it/privacy/)
-- Português: [https://pisar-app.ru/pt/](https://pisar-app.ru/pt/) · [Pisar Pro](https://pisar-app.ru/pt/pro/) · [Privacy](https://pisar-app.ru/pt/privacy/)
-- Polski: [https://pisar-app.ru/pl/](https://pisar-app.ru/pl/) · [Pisar Pro](https://pisar-app.ru/pl/pro/) · [Privacy](https://pisar-app.ru/pl/privacy/)
-- Nederlands: [https://pisar-app.ru/nl/](https://pisar-app.ru/nl/) · [Pisar Pro](https://pisar-app.ru/nl/pro/) · [Privacy](https://pisar-app.ru/nl/privacy/)
-- Български: [https://pisar-app.ru/bg/](https://pisar-app.ru/bg/) · [Pisar Pro](https://pisar-app.ru/bg/pro/) · [Privacy](https://pisar-app.ru/bg/privacy/)
+- English: [https://pisar-app.ru/en/](https://pisar-app.ru/en/) · [Features](https://pisar-app.ru/en/features/) · [Pisar Pro](https://pisar-app.ru/en/pro/) · [Privacy](https://pisar-app.ru/en/privacy/)
+- Deutsch: [https://pisar-app.ru/de/](https://pisar-app.ru/de/) · [Features](https://pisar-app.ru/de/features/) · [Pisar Pro](https://pisar-app.ru/de/pro/) · [Privacy](https://pisar-app.ru/de/privacy/)
+- Français: [https://pisar-app.ru/fr/](https://pisar-app.ru/fr/) · [Features](https://pisar-app.ru/fr/features/) · [Pisar Pro](https://pisar-app.ru/fr/pro/) · [Privacy](https://pisar-app.ru/fr/privacy/)
+- Español: [https://pisar-app.ru/es/](https://pisar-app.ru/es/) · [Features](https://pisar-app.ru/es/features/) · [Pisar Pro](https://pisar-app.ru/es/pro/) · [Privacy](https://pisar-app.ru/es/privacy/)
+- Italiano: [https://pisar-app.ru/it/](https://pisar-app.ru/it/) · [Features](https://pisar-app.ru/it/features/) · [Pisar Pro](https://pisar-app.ru/it/pro/) · [Privacy](https://pisar-app.ru/it/privacy/)
+- Português: [https://pisar-app.ru/pt/](https://pisar-app.ru/pt/) · [Features](https://pisar-app.ru/pt/features/) · [Pisar Pro](https://pisar-app.ru/pt/pro/) · [Privacy](https://pisar-app.ru/pt/privacy/)
+- Polski: [https://pisar-app.ru/pl/](https://pisar-app.ru/pl/) · [Features](https://pisar-app.ru/pl/features/) · [Pisar Pro](https://pisar-app.ru/pl/pro/) · [Privacy](https://pisar-app.ru/pl/privacy/)
+- Nederlands: [https://pisar-app.ru/nl/](https://pisar-app.ru/nl/) · [Features](https://pisar-app.ru/nl/features/) · [Pisar Pro](https://pisar-app.ru/nl/pro/) · [Privacy](https://pisar-app.ru/nl/privacy/)
+- Български: [https://pisar-app.ru/bg/](https://pisar-app.ru/bg/) · [Features](https://pisar-app.ru/bg/features/) · [Pisar Pro](https://pisar-app.ru/bg/pro/) · [Privacy](https://pisar-app.ru/bg/privacy/)
 
 ## Документы
 

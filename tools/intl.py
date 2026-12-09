@@ -8,7 +8,7 @@ import sys, os, re, json, html, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from i18n import SITE, EMAIL, FOOT, t, social_urls
-import nav, footer, toc, tour
+import nav, footer, toc, tour, features
 import pages as layout
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -96,17 +96,11 @@ HOME_SRC = [
     ('lead', 'Наговорите сообщение, письмо или заметку, и текст сам встанет в любое поле.<br><span>Голос не уходит с телефона.</span>'),
     ('chat_in1', 'Ты во сколько приедешь?'),
     ('chat_in2', 'Хорошо, сынок! Чайник уже ставлю, жду тебя'),
-    ('f_h2', 'Говорить быстрее, чем печатать'),
-    ('f1_h', '<h3>Работает без интернета</h3>'), ('f1_p', 'В метро, в самолёте, на даче. Речь распознаётся прямо на телефоне.'),
-    ('f2_h', 'В любом приложении'), ('f2_p', 'Мессенджер, почта, заметки, поиск: текст встаёт туда, где курсор. Клавиатуру менять не нужно.'),
-    ('f3_h', 'Бесплатно и без рекламы'), ('f3_p', 'Диктовка без подписки и без лимитов. Pro покупается один раз за 399 ₽.'),
-    ('c_h2', 'Текст сразу чистый'), ('c_sub', 'Исправлять ничего не нужно: знаки, заглавные и числа Писарь ставит сам.'),
-    ('c_said', '<span>Сказали</span>'), ('c_ins', '<span>Вставилось</span>'),
-    ('s_h2', 'Три шага, и можно говорить'),
-    ('s1_h', '1. Установите'), ('s1_p', 'Без регистрации и аккаунта.'),
-    ('s2_h', '2. Выберите язык'), ('s2_p', 'Русский или сразу 24 языка. Один раз, дальше Писарь работает и без интернета.'),
-    ('s3_h', '3. Говорите'), ('s3_p', 'Коснитесь кнопки P у любого поля, и текст появится сам.'),
-    ('a_h2', 'Всё, что умеет Писарь'), ('a_sub', 'Всё это входит в бесплатную диктовку. Без рекламы, без аккаунта, без лимитов на диктовку.'),
+    ('b3_h2', 'Чем лучше микрофона в клавиатуре'),
+    ('b3_1h', '<h3>Работает без интернета</h3>'), ('b3_1p', 'В метро, в самолёте, на даче. Речь распознаётся прямо на телефоне и никуда не уходит.'),
+    ('b3_2h', 'Длинный текст без пауз'), ('b3_2p', 'Говорите сколько нужно, не останавливаясь. Знаки препинания и заглавные Писарь ставит сам.'),
+    ('b3_3h', 'С любой клавиатурой'), ('b3_3p', 'Samsung, Яндекс, SwiftKey, Gboard. Клавиатуру менять не нужно, кнопка P появится у любого поля.'),
+    ('all_link', 'Все возможности →'),
     ('p_h2', 'Писарь Pro: больше, чем диктовка'), ('p_sub', 'Голосовые, видео и скриншоты в текст. 399 ₽ один раз, первые 7 дней бесплатно.'),
     ('m_voice', '<b>Голосовое</b><small>сегодня, 0:42</small>'),
     ('m_voice_t', 'Привет! Короче, в субботу собираемся у бабушки к часу, не забудь торт забрать, я заказала на твоё имя.'),
@@ -123,13 +117,13 @@ HOME_SRC = [
 ]
 # Блоки, которые на других языках устроены иначе (без цены, без кнопки RuStore, без русского блога)
 HERO_NOTE = re.compile(r'(<!-- /stores -->\n\s*<p class="note">)[\s\S]*?(</p>)')
-SAID_ROW = re.compile(r'<div class="row"><span class="s">.*?</span><span class="arr">→</span><span class="t">.*?<span class="tag">.*?</span></span></div>')
-FCARD = re.compile(r'(<div class="fcard"><div class="ico"><span class="mi">\w+</span></div>)<h3>.*?</h3><p>.*?</p></div>')
 SHOW_T = re.compile(r'(<div class="show-t"><h3><span class="badge pro"><span class="mi">lock</span>Pro</span> ).*?</h3><p>.*?</p></div>')
-PRICE = re.compile(r'<section id="pro">[\s\S]*?</section>')
+PRICE = re.compile(r'<!-- price -->[\s\S]*?<!-- /price -->')
 FAQ = re.compile(r'<section id="faq">[\s\S]*?</section>')
-BLOG = re.compile(r'<section id="blog"[\s\S]*?</section>\n\n')
 FINAL = re.compile(r'<div class="final">[\s\S]*?\n  </div>\n</div>')
+
+
+HOME_FAQ = [0, 1, 2, 3, 4, 7]  # на главной 6 главных вопросов: где скачать, цена, без интернета, клавиатура?, языки, что уходит в сеть
 
 
 def one(rx, s, new):
@@ -154,13 +148,7 @@ def home(lang, L):
     s = sub1(s, '>12 слов<', f'>{words}<')
     s = sub1(s, 'done:{w:104,h:32', f'done:{{w:{w},h:32')
     s = sub1(s, "Math.max(0,sl-44)", f"Math.max(0,sl-{148 - w})")
-    # «Сказали → Вставилось»
-    rows = iter(H['rows'])
-    assert len(SAID_ROW.findall(s)) == len(H['rows']) == 4
-    s = SAID_ROW.sub(lambda m: '<div class="row"><span class="s">{}</span><span class="arr">→</span><span class="t">{}<span class="tag">{}</span></span></div>'.format(*next(rows)), s)
-    cards = iter(H['fcards'])
-    assert len(FCARD.findall(s)) == len(H['fcards']) == 12
-    s = FCARD.sub(lambda m: m.group(1) + '<h3>{}</h3><p>{}</p></div>'.format(*next(cards)), s)
+    s = sub1(s, 'href="/ru/features/"', f'href="/{lang}/features/"')  # «Все возможности →»
     shows = iter(H['shows'])
     assert len(SHOW_T.findall(s)) == len(H['shows']) == 4
     s = SHOW_T.sub(lambda m: m.group(1) + '{}</h3><p>{}</p></div>'.format(*next(shows)), s)
@@ -170,9 +158,7 @@ def home(lang, L):
     s = layout.fill_stores(s, layout.badges(lang, L.GET['soon'], L.GET['russia']))
     P = H['price']
     li = lambda xs: ''.join(f'\n          <li>{x}</li>' for x in xs)
-    s = one(PRICE, s, f'''<section id="pro">
-  <div class="wrap">
-    <div class="center"><h2>{P["h2"]}</h2><p class="sub">{P["sub"]}</p></div>
+    s = one(PRICE, s, f'''<!-- price -->
     <div class="pro">
       <div class="card">
         <span class="badge">{P["free"]}</span>
@@ -189,12 +175,11 @@ def home(lang, L):
         <a class="btn btnpro" style="margin-top:22px" href="/{lang}/pro/">{P["btn"]}</a>
       </div>
     </div>
-  </div>
-</section>''')
-    faq = ''.join(f'      <details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in L.FAQ)
+<!-- /price -->''')
+    FAQ6 = [L.FAQ[i] for i in HOME_FAQ]
+    faq = ''.join(f'      <details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in FAQ6)
     s = one(FAQ, s, f'<section id="faq">\n  <div class="wrap">\n    <div class="center"><h2>{H["faq_h2"]}</h2></div>\n'
                     f'    <div class="faq">\n{faq}    </div>\n  </div>\n</section>')
-    s = one(BLOG, s, '')  # статьи пока только на русском
     s = one(FINAL, s, f'''<div class="final">
   <div class="wrap" style="position:relative">
     <h2>{H["final_h2"]}</h2>
@@ -210,7 +195,7 @@ def home(lang, L):
            "isAccessibleForFree": True, "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID},
            "featureList": [plain(h) for h, _ in H['fcards']] + [plain(h) for h, _ in H['shows']]}
     faq_ld = {"@type": "FAQPage", "@id": f"{SITE}/{lang}/#faq", "mainEntity": [
-        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in L.FAQ]}
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in FAQ6]}
     s = LD_RE.sub('', s, count=1)
     s = s.replace('<link rel="preconnect"', ld_tag({"@context": "https://schema.org", "@graph": [{**ORG, "sameAs": social_urls(lang)}, app, faq_ld]}) + '<link rel="preconnect"', 1)
     return s
@@ -255,6 +240,13 @@ def get(lang, L):
     return simple(lang, L, 'get', body, L.META['get_title'], L.META['get_desc'], G['crumb'])
 
 
+def feats(lang, L):
+    """Все возможности: 12 бесплатных функций (раньше блок на главной), тексты HOME['a_h2'], ['a_sub'], ['fcards']."""
+    H = L.HOME
+    body = features.body(H['a_h2'], H['a_sub'], H['fcards'])
+    return features.font(simple(lang, L, 'features', body, L.META['features_title'], L.META['features_desc'], plain(H['a_h2'])))
+
+
 def mac(lang, L):
     G = L.MAC
     body = layout.mac_body(G['h1'], G['soon'], G['p'], layout.notify(L.MAC_N, lang), G['alt'],
@@ -288,7 +280,7 @@ if __name__ == '__main__':
         print('intl: нет текстов для', ', '.join(l for l in LANGS if l not in have))
     for lang in have:
         L = load(lang)
-        pages = [('', home), ('pro', pro), ('get', get), ('mac', mac),
+        pages = [('', home), ('pro', pro), ('features', feats), ('get', get), ('mac', mac),
                  ('privacy', lambda l, m: legal(l, m, 'privacy')), ('terms', lambda l, m: legal(l, m, 'terms'))]
         for pid, fn in pages:
             out = fn(lang, L)

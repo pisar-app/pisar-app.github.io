@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Pisar privacy policy: speech is recognized on the phone, audio and text never leave it. What goes online and when.',
     'terms_title': 'Terms of Use · Pisar',
     'terms_desc': 'Pisar terms of use: the license agreement for the app.',
+    'features_title': 'All features · Pisar',
+    'features_desc': 'What free dictation in Pisar can do: 24 languages, punctuation and capitals on its own, a dictionary for names, filler word removal, dictation from Quick Settings, search in your dictations.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': "Great, I’m putting the kettle on now. See you soon!",
     'chat_ph': 'Message',
     'words': '{n} words',
+    'b3_h2': 'Better than the keyboard mic',
+    'b3_1h': '<h3>Works offline</h3>', 'b3_1p': 'On the subway, on a plane, out of town. Speech is recognized right on your phone and goes nowhere.',
+    'b3_2h': 'Long text without pauses', 'b3_2p': 'Talk as long as you need without stopping. Pisar adds punctuation and capital letters itself.',
+    'b3_3h': 'With any keyboard', 'b3_3p': 'Samsung, SwiftKey, Gboard. No need to switch keyboards: the P button appears next to any field.',
+    'all_link': 'All features →',
     'f_h2': 'Speaking is faster than typing',
     'f1_h': '<h3>Works offline</h3>', 'f1_p': 'On the subway, on a plane, out of town. Speech is recognized right on the phone.',
     'f2_h': 'In any app', 'f2_p': 'Messengers, email, notes, search: the text goes where the cursor is. No need to switch keyboards.',

@@ -12,6 +12,8 @@ META = {
     'privacy_desc': 'Privacidade no Pisar: a voz é reconhecida no celular, o áudio e o texto não saem dele. O que vai para a internet e quando.',
     'terms_title': 'Termos de uso · Pisar',
     'terms_desc': 'Termos de uso do Pisar: contrato de licença do app.',
+    'features_title': 'Todos os recursos · Pisar',
+    'features_desc': 'O que o ditado grátis do Pisar faz: 24 idiomas, pontuação e maiúsculas sozinhas, dicionário de nomes, remove vícios de linguagem, ditado pelas configurações rápidas, busca nos ditados.',
 }
 
 HOME = {
@@ -23,6 +25,11 @@ HOME = {
     'chat_in2': 'Que bom! Já vou passar o café, te espero',
     'chat_ph': 'Mensagem',
     'words': '{n} palavras',
+    'b3_h2': 'Melhor que o microfone do teclado',
+    'b3_1h': '<h3>Funciona sem internet</h3>', 'b3_1p': 'No metrô, no avião, no sítio. A voz é reconhecida no celular e não vai para lugar nenhum.',
+    'b3_2h': 'Texto longo sem pausas', 'b3_2p': 'Fale o quanto precisar, sem parar. O Pisar coloca a pontuação e as maiúsculas sozinho.',
+    'b3_3h': 'Com qualquer teclado', 'b3_3p': 'Samsung, SwiftKey, Gboard. Não precisa trocar de teclado: o botão P aparece ao lado de qualquer campo.',
+    'all_link': 'Todos os recursos →',
     'f_h2': 'Falar é mais rápido que digitar',
     'f1_h': '<h3>Funciona sem internet</h3>', 'f1_p': 'No metrô, no avião, no sítio. A voz é reconhecida no próprio celular.',
     'f2_h': 'Em qualquer app', 'f2_p': 'Mensageiro, e-mail, notas, busca: o texto vai para onde está o cursor. Não precisa trocar de teclado.',
