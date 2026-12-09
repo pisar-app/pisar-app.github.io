@@ -121,3 +121,28 @@ header.hd.dl-on .getbtn{opacity:0;pointer-events:none}
 .fcols nav .fsoc-row a.s-rutube{background:#100943;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 .fsoc-row .s-rutube .p1{fill:#ED143B}
 .fsoc-row .s-youtube svg,.fsoc-row .s-rutube svg{width:20px;height:20px}
+
+/* Отступы по всему сайту (09.12): одни переменные вместо своих чисел в index.html, pages.css, blog.css, legal.css.
+   --sec-y: секция сверху и снизу; --top-y: от шапки до первого заголовка; --sub-y: заголовок → подзаголовок.
+   Шапка закреплена поверх страницы (position:fixed), поэтому первый блок отступает на её высоту --hd-h плюс --top-y. */
+:root{--hd-h:64px;--hint-h:0px;--sec-y:32px;--top-y:24px;--sub-y:10px}
+/* подсказка о языке (site.js, .lhint) растит закреплённую шапку: первый блок сдвигается на её высоту */
+body:has(header.hd .lhint){--hint-h:37px}
+@media (min-width:701px){:root{--sec-y:48px;--top-y:32px}}
+@media (min-width:1100px){:root{--hd-h:72px;--sec-y:64px;--top-y:40px}}
+/* секции: главная, Mac, разделы блога, похожие статьи */
+section:not(.tour):not(.hero):not(.ahead){padding-top:var(--sec-y);padding-bottom:var(--sec-y)}
+section:not(.tour) > .wrap > h2:first-child,section:not(.tour) > .wrap > .center:first-child > h2:first-child{margin-top:0}
+.bsec{margin-top:0}
+.related{margin-top:0}
+/* первый блок страницы: Pro, Скачать, Mac, статьи и блог, документы */
+.hero.prohero,.hero.phero,.hero.mhero,section.ahead,html .legal{padding-top:calc(var(--hd-h) + var(--hint-h) + var(--top-y))}
+.hero.prohero>.wrap>h1,.hero.phero>.wrap>h1,.hero.mhero>.wrap>h1,.hero.prohero h1:first-child,.hero.phero h1:first-child,.hero.mhero h1:first-child,section.ahead h1{margin-top:0}
+.hero.prohero,.hero.mhero{padding-bottom:var(--sec-y)}
+.hero.phero{padding-bottom:calc(var(--sec-y) * 1.5)}
+section.ahead{padding-bottom:calc(var(--sec-y) / 2)}
+/* заголовок → подзаголовок */
+.hero h1 + .lead,section.ahead h1 + .lead,section.ahead h1 + p{margin-top:var(--sub-y)}
+.pdoc h2{margin-top:calc(var(--sec-y) * 1.25);margin-bottom:var(--sub-y)}
+.pdoc h2:first-child{margin-top:0}
+.legal main h1{margin-bottom:var(--sub-y)}
