@@ -92,6 +92,14 @@ def live(lang, theme, cfg):
     empty = full.copy(); dr = ImageDraw.Draw(empty); dr.rectangle(tb, fill=fc)
     dr.rectangle((900, fy0 - 10, 1079, fy1 - 150), fill=full.getpixel((1070, fy0 - 20)))  # счётчик «42 / 2» над кнопкой: в пустом поле его нет
     text = full.crop(tb)
+    # без клавиатуры: чат с полем ввода внизу экрана, как до касания поля (просьба 09.12 «клавиатура не нужна»)
+    bg = full.getpixel((540, 300)); hb = 140
+    while hb < 400 and C.diff(full.getpixel((700, hb)), bg) > 6: hb += 1  # низ заголовка чата
+    cut = fy1 + 18; d = 2400 - 120 - cut
+    calm = Image.new('RGB', (1080, 2400), bg); calm.paste(empty.crop((0, 0, 1080, hb)), (0, 0))
+    calm.paste(empty.crop((0, hb, 1080, cut)), (0, hb + d))
+    lum = sum(bg) / 3; ImageDraw.Draw(calm).rounded_rectangle((390, 2346, 690, 2358), 6, fill=(205, 205, 210) if lum < 128 else (40, 40, 46))
+    empty = calm; tb = (tb[0], tb[1] + d, tb[2], tb[3] + d); fy0 += d
     tip = C.fixbar(sh('tip'))
     org = [(x, y) for x in range(100, 500, 2) for y in range(1050, 1500, 2)
            if (lambda q: q[0] > 220 and 130 < q[1] < 200 and q[2] < 90)(tip.getpixel((x, y)))]
