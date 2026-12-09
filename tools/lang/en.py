@@ -61,7 +61,7 @@ HOME = {
         ('No swearing', 'Pisar removes swear words, if you want.'),
         ('Find any entry', 'Search all your dictations, export them to a file.'),
     ],
-    'p_h2': 'Pisar Pro: more than dictation', 'p_sub': 'Voice messages, video and screenshots to text. A one-time purchase, the first 7 days are free.',
+    'p_h2': 'Pisar Pro: more than dictation', 'p_sub': 'A one-time purchase, the first 7 days are free.',
     'shows': [
         ('Voice messages and video as text', 'A voice message, a video or a podcast turns into text. Share a file or a link, transcription runs in the background, with no limits.'),
         ('Text from a picture, no retyping', 'An order number in a screenshot, an address in a photo: Pisar pulls out the text.'),

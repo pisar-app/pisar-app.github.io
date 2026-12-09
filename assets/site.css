@@ -185,8 +185,11 @@ footer{padding-top:28px;padding-bottom:28px}
 /* шапка на узком телефоне (360–430 px) влезает с полем 16 px справа: у Mac без пометки «скоро» (она на самой странице), поля плотнее */
 @media (max-width:430px){.plat{margin-left:0}.plat small{display:none}.plat a{padding:0 9px}.hd-bar{gap:6px}.hd-bar .logo{margin-right:0}}
 /* главная: цена Pro в том же блоке, что и функции Pro, отступ как между секциями */
-.pro-price{margin-top:var(--sec-y)}
 /* главная: под ссылкой «Все возможности →» поле меньше, чем у секции с карточками (09.12) */
 section#features{padding-bottom:calc(var(--sec-y) * .75)}
 /* «Все возможности»: карточки сразу под подзаголовком первого экрана */
 .hero.phero + #all{padding-top:calc(var(--sec-y) * .5)}
+/* главная, блок Pro (09.12): 4 карточки 2×2 на ПК и планшете, на телефоне в столбик; нижнее поле как у блока 3 */
+#pro-features .grid4{grid-template-columns:1fr 1fr}
+@media (max-width:700px){#pro-features .grid4{grid-template-columns:1fr}}
+section#pro-features{padding-bottom:calc(var(--sec-y) * .75)}

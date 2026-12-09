@@ -61,7 +61,7 @@ HOME = {
         ('Bez przekleństw', 'Pisar usunie przekleństwa, jeśli chcesz.'),
         ('Wszystko się znajdzie', 'Wyszukiwanie we wszystkich wpisach, eksport do pliku.'),
     ],
-    'p_h2': 'Pisar Pro: więcej niż dyktowanie', 'p_sub': 'Głosówki, wideo i zrzuty ekranu na tekst. Jednorazowy zakup, pierwsze 7 dni za darmo.',
+    'p_h2': 'Pisar Pro: więcej niż dyktowanie', 'p_sub': 'Jednorazowy zakup, pierwsze 7 dni za darmo.',
     'shows': [
         ('Głosówki i wideo jako tekst', 'Głosówka, wideo albo podcast zamieniają się w tekst. Udostępnij plik lub link, transkrypcja idzie w tle, bez limitów.'),
         ('Tekst z obrazka bez przepisywania', 'Numer zamówienia na zrzucie ekranu, adres na zdjęciu: Pisar wyciągnie tekst.'),

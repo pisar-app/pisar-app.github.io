@@ -101,24 +101,11 @@ HOME_SRC = [
     ('b3_2h', 'Длинный текст без пауз'), ('b3_2p', 'Говорите сколько нужно, не останавливаясь. Знаки препинания и заглавные Писарь ставит сам.'),
     ('b3_3h', 'С любой клавиатурой'), ('b3_3p', 'Samsung, Яндекс, SwiftKey, Gboard. Клавиатуру менять не нужно, кнопка P появится у любого поля.'),
     ('all_link', 'Все возможности →'),
-    ('p_h2', 'Писарь Pro: больше, чем диктовка'), ('p_sub', 'Голосовые, видео и скриншоты в текст. 399 ₽ один раз, первые 7 дней бесплатно.'),
-    ('m_voice', '<b>Голосовое</b><small>сегодня, 0:42</small>'),
-    ('m_voice_t', 'Привет! Короче, в субботу собираемся у бабушки к часу, не забудь торт забрать, я заказала на твоё имя.'),
-    ('m_video', '<b>Видео</b><small>вчера, 3:15</small>'),
-    ('m_link', '<b>Ссылка на подкаст</b><small>расшифровывается в фоне</small>'),
-    ('m_ocr', 'Номер заказа 48 213. Получение: пункт выдачи на Садовой, 12, до 20:00.'),
-    ('m_pinned', '<div class="mhead">Закреплено</div>'),
-    ('m_addr', '<span class="mi">push_pin</span>ул. Садовая, 12, кв. 5'),
-    ('m_today', '<div class="mhead">Сегодня</div>'),
-    ('m_clip1', 'Ссылка на запись к врачу'), ('m_clip2', 'Список покупок: молоко, хлеб, яблоки'),
-    ('m_pair', '>RU→EN<'),
-    ('m_said', '«Спасибо, всё получил, завтра отвечу»'),
-    ('m_out', "Thanks, got everything, I'll reply tomorrow."),
+    ('p_sub', '399 ₽ один раз, первые 7 дней бесплатно.'),
 ]
 # Блоки, которые на других языках устроены иначе (без цены, без кнопки RuStore, без русского блога)
 HERO_NOTE = re.compile(r'(<!-- /stores -->\n\s*<p class="note">)[\s\S]*?(</p>)')
-SHOW_T = re.compile(r'(<div class="show-t"><h3><span class="badge pro"><span class="mi">lock</span>Pro</span> ).*?</h3><p>.*?</p></div>')
-PRICE = re.compile(r'<!-- price -->[\s\S]*?<!-- /price -->')
+PRO_CARD = re.compile(r'(<div class="card"><div class="ico"><span class="mi">\w+</span></div>)<h3>[^<]*</h3><p>[^<]*</p></div>')
 FAQ = re.compile(r'<section id="faq">[\s\S]*?</section>')
 FINAL = re.compile(r'<div class="final">[\s\S]*?\n  </div>\n</div>')
 
@@ -149,33 +136,17 @@ def home(lang, L):
     s = sub1(s, 'done:{w:104,h:32', f'done:{{w:{w},h:32')
     s = sub1(s, "Math.max(0,sl-44)", f"Math.max(0,sl-{148 - w})")
     s = sub1(s, 'href="/ru/features/"', f'href="/{lang}/features/"')  # «Все возможности →»
+    s = sub1(s, '<h2>Писарь Pro</h2>', '<h2>Pisar Pro</h2>')
+    # блок Pro: 4 карточки (тексты H['shows']), ссылка «Подробнее о Pro →»
+    pro = s.index('<section id="pro-features">'); pro_end = s.index('</section>', pro)
     shows = iter(H['shows'])
-    assert len(SHOW_T.findall(s)) == len(H['shows']) == 4
-    s = SHOW_T.sub(lambda m: m.group(1) + '{}</h3><p>{}</p></div>'.format(*next(shows)), s)
-    s = sub1(s, '/assets/shots/app/ru/', f'/assets/shots/app/{lang}/', 4)  # экраны телефона у блоков Pro на своём языке
+    blk, n = PRO_CARD.subn(lambda m: m.group(1) + '<h3>{}</h3><p>{}</p></div>'.format(*next(shows)), s[pro:pro_end])
+    assert n == len(H['shows']) == 4
+    blk = sub1(blk, '<a class="more" href="/ru/pro/">Подробнее о Pro →</a>', f'<a class="more" href="/{lang}/pro/">{H["price"]["btn"]} →</a>')
+    s = s[:pro] + blk + s[pro_end:]
     s = HERO_NOTE.sub(lambda m: m.group(1) + H['hero_note'] + m.group(2), s, count=1)
     s = tour.fill(s, lang)  # после шапки: заголовок первой главы — её h1 и .note на своём языке
     s = layout.fill_stores(s, layout.badges(lang, L.GET['soon'], L.GET['russia']))
-    P = H['price']
-    li = lambda xs: ''.join(f'\n          <li>{x}</li>' for x in xs)
-    s = one(PRICE, s, f'''<!-- price -->
-    <div class="pro">
-      <div class="card">
-        <span class="badge">{P["free"]}</span>
-        <ul class="list">{li(P["free_items"])}
-        </ul>
-        <span class="badge pro" style="margin-top:22px"><span class="mi">lock</span>{P["pro"]}</span>
-        <ul class="list">{li(P["pro_items"])}
-        </ul>
-      </div>
-      <div class="price">
-        <div class="pr-row"><span class="prologo lg"><img src="/assets/icon.png" alt=""><b>PRO</b></span><div><b class="pr-name">Pisar Pro</b><span class="pr-sub">{P["pr_sub"]}</span></div></div>
-        <div class="big" style="font-size:clamp(34px,5vw,44px)">{P["big"]}</div>
-        <p style="margin:12px 0 0;color:var(--muted)">{P["text"]}</p>
-        <a class="btn btnpro" style="margin-top:22px" href="/{lang}/pro/">{P["btn"]}</a>
-      </div>
-    </div>
-<!-- /price -->''')
     FAQ6 = [L.FAQ[i] for i in HOME_FAQ]
     faq = ''.join(f'      <details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in FAQ6)
     s = one(FAQ, s, f'<section id="faq">\n  <div class="wrap">\n    <div class="center"><h2>{H["faq_h2"]}</h2></div>\n'

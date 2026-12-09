@@ -61,7 +61,7 @@ HOME = {
         ('Senza parolacce', 'Pisar toglie le parolacce, se vuoi.'),
         ('Ritrovi tutto', 'Ricerca in tutte le voci, esportazione in un file.'),
     ],
-    'p_h2': 'Pisar Pro: più della dettatura', 'p_sub': 'Vocali, video e screenshot in testo. Un solo acquisto, i primi 7 giorni sono gratis.',
+    'p_h2': 'Pisar Pro: più della dettatura', 'p_sub': 'Un solo acquisto, i primi 7 giorni sono gratis.',
     'shows': [
         ('Vocali e video in testo', 'Un vocale, un video o un podcast diventano testo. Condividi un file o un link, la trascrizione va in background, senza limiti.'),
         ('Il testo da un’immagine, senza ricopiarlo', 'Il numero d’ordine in uno screenshot, l’indirizzo in una foto: Pisar estrae il testo.'),

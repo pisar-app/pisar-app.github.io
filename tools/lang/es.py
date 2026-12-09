@@ -61,7 +61,7 @@ HOME = {
         ('Sin palabrotas', 'Pisar quita las palabrotas, si quieres.'),
         ('Todo se encuentra', 'Búsqueda en todos los registros, exportación a un archivo.'),
     ],
-    'p_h2': 'Pisar Pro: más que dictado', 'p_sub': 'Notas de voz, vídeos y capturas a texto. Un solo pago, los primeros 7 días son gratis.',
+    'p_h2': 'Pisar Pro: más que dictado', 'p_sub': 'Un solo pago, los primeros 7 días son gratis.',
     'shows': [
         ('Notas de voz y vídeos en texto', 'Una nota de voz, un vídeo o un pódcast se convierten en texto. Comparte un archivo o un enlace, la transcripción va en segundo plano, sin límites.'),
         ('Texto de una imagen, sin teclearlo', 'Un número de pedido en una captura, una dirección en una foto: Pisar saca el texto.'),

@@ -61,7 +61,7 @@ HOME = {
         ('Sans gros mots', 'Pisar supprime les jurons, si vous le voulez.'),
         ('Tout se retrouve', 'Recherche dans toutes les entrées, export vers un fichier.'),
     ],
-    'p_h2': 'Pisar Pro : plus que la dictée', 'p_sub': 'Messages vocaux, vidéos et captures d’écran en texte. Achat unique, les 7 premiers jours sont gratuits.',
+    'p_h2': 'Pisar Pro : plus que la dictée', 'p_sub': 'Achat unique, les 7 premiers jours sont gratuits.',
     'shows': [
         ('Vocaux et vidéos en texte', 'Un message vocal, une vidéo ou un podcast devient du texte. Partagez un fichier ou un lien, la transcription se fait en arrière-plan, sans limite.'),
         ('Le texte d’une image, sans retaper', 'Un numéro de commande sur une capture, une adresse sur une photo : Pisar en extrait le texte.'),

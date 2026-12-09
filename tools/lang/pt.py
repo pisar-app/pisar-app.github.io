@@ -61,7 +61,7 @@ HOME = {
         ('Sem palavrão', 'O Pisar tira os palavrões, se você quiser.'),
         ('Ache tudo', 'Busca em todos os registros, exportação para arquivo.'),
     ],
-    'p_h2': 'Pisar Pro: mais que ditado', 'p_sub': 'Áudios, vídeos e capturas de tela em texto. Compra única, os primeiros 7 dias são grátis.',
+    'p_h2': 'Pisar Pro: mais que ditado', 'p_sub': 'Compra única, os primeiros 7 dias são grátis.',
     'shows': [
         ('Áudios e vídeos em texto', 'Um áudio, um vídeo ou um podcast viram texto. Compartilhe um arquivo ou um link, a transcrição roda em segundo plano, sem limites.'),
         ('Texto de imagem, sem redigitar', 'O número do pedido numa captura de tela, o endereço numa foto: o Pisar tira o texto.'),

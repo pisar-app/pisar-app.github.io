@@ -61,7 +61,7 @@ HOME = {
         ('Zonder scheldwoorden', 'Pisar haalt scheldwoorden weg, als je wilt.'),
         ('Alles terug te vinden', 'Zoeken in alle items, exporteren naar een bestand.'),
     ],
-    'p_h2': 'Pisar Pro: meer dan dicteren', 'p_sub': 'Spraakberichten, video’s en screenshots naar tekst. Eenmalige aankoop, de eerste 7 dagen zijn gratis.',
+    'p_h2': 'Pisar Pro: meer dan dicteren', 'p_sub': 'Eenmalige aankoop, de eerste 7 dagen zijn gratis.',
     'shows': [
         ('Spraakberichten en video als tekst', 'Een spraakbericht, video of podcast wordt tekst. Deel een bestand of link, het uitschrijven gebeurt op de achtergrond, zonder limiet.'),
         ('Tekst uit een afbeelding, zonder overtypen', 'Een bestelnummer op een screenshot, een adres op een foto: Pisar haalt de tekst eruit.'),

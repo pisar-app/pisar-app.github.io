@@ -61,7 +61,7 @@ HOME = {
         ('Ohne Schimpfwörter', 'Pisar entfernt Kraftausdrücke, wenn Sie wollen.'),
         ('Alles wiederfinden', 'Suche in allen Einträgen, Export in eine Datei.'),
     ],
-    'p_h2': 'Pisar Pro: mehr als Diktieren', 'p_sub': 'Sprachnachrichten, Videos und Screenshots als Text. Einmal kaufen, die ersten 7 Tage sind gratis.',
+    'p_h2': 'Pisar Pro: mehr als Diktieren', 'p_sub': 'Einmal kaufen, die ersten 7 Tage sind gratis.',
     'shows': [
         ('Sprachnachrichten und Videos als Text', 'Sprachnachricht, Video oder Podcast werden zu Text. Datei oder Link teilen, die Transkription läuft im Hintergrund, ohne Limits.'),
         ('Text aus Bildern, ohne Abtippen', 'Die Bestellnummer im Screenshot, die Adresse im Foto: Pisar holt den Text heraus.'),
