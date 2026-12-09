@@ -26,16 +26,8 @@ H1 = re.compile(r'<div class="hero">[\s\S]*?<h1>(.*?)</h1>[\s\S]*?<p class="note
 def block(lang, h1, note):
     L = D['langs'][lang]; play, pause, ch = UI[lang]; e = html.escape
     heads = [f'<div class="tour-t on"><h2>{h1}</h2><p>{note}</p></div>']
-    lv = L['live']; P = lambda b: f'left:{b[0]}%;top:{b[1]}%;width:{b[2] - b[0]:.2f}%;height:{b[3] - b[1]:.2f}%'
-    pb, lb = lv['p'], lv['pill']; dy = lv['drag']
-    cx, cy = (pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2; kx, ky = lb[2] - (lb[3] - lb[1]) * 2400 / 1080 / 2, (lb[1] + lb[3]) / 2
-    # глава 1, живая диктовка на настоящих экранах: палец тянет кнопку P вниз, касание, полоска записи, ✓, текст в поле
-    screens = [f'<div class="tour-ch on tour-dict" style="--y0:{pb[1]}%;--y1:{pb[1] + dy:.2f}%;--fy0:{cy}%;--fy1:{cy + dy:.2f}%">'
-               f'<img class="tour-img" data-src="/assets/tour/{lang}/@-1.webp" alt="">'
-               f'<img class="lv-t" data-src="/assets/tour/{lang}/@-1t.webp" alt="" style="{P(lv["text"])}">'
-               f'<img class="lv-l" data-src="/assets/tour/{lang}/@-1l.webp" alt="" style="{P(lb)}">'
-               f'<img class="lv-p" data-src="/assets/tour/{lang}/@-1p.webp" alt="" style="{P(pb)}">'
-               f'<i class="lv-f" style="left:{cx:.2f}%"></i><i class="lv-f lv-f2" style="left:{kx:.2f}%;top:{ky:.2f}%"></i></div>']
+    # глава 1, живая диктовка: в пустую главу скрипт страницы переносит экран из шапки (касание P, окошко записи с волной и таймером, «N слов», текст в поле, отправить)
+    screens = ['<div class="tour-ch on tour-dict"></div>']
     dots = [f'<button type="button" aria-label="{ch} 1: {e(re.sub("<[^>]+>", " ", h1))}"><i></i></button>']
     for i, n in enumerate(D['chapters'], 1):
         title, sub = L['caps'][str(n)]; on = ''
