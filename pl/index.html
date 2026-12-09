@@ -503,23 +503,30 @@ h3>.badge.pro{margin:0 6px 0 0}
 .sphone img.on{opacity:1}
 }
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){.sphone img,.scrolly.on .show-t{transition:none}}
-/* 09.12: «Тур» на телефоне (как у Dictator): телефон закреплён, при листании меняются главы, выноски выпрыгивают из экрана.
-   Разметка: tools/tour.py; без скрипта и на ПК (от 1024 px) раздела нет. */
+/* 09.12: «Тур» — первый экран главной на всех ширинах (как macos.telegram.org и Dictator): сверху заголовок главы,
+   телефон закреплён, под ним значки магазинов; при листании главы меняются, справа шкала глав и ▶.
+   Глава 1 — живая диктовка из старой шапки (её телефон переносит скрипт), дальше экраны Писаря с выносками.
+   Разметка: tools/tour.py. Без скрипта раздела нет и шапка .hero как раньше. */
 .tour{display:none}
-@media (max-width:1023.98px){
-.tour.on{display:block;position:relative;padding:0;height:calc(100vh + 6 * 72vh);height:calc(100svh + 6 * 72svh)}  /* svh: Chrome 108+, старым vh */
-.tour-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:center;padding:calc(var(--hh,64px) + 14px) 16px 22px;box-sizing:border-box}
-.tour-glow{position:absolute;left:50%;top:60%;width:130vw;height:130vw;margin:-65vw 0 0 -65vw;border-radius:50%;background:var(--tg,#6b5cff);opacity:.28;filter:blur(70px);transition:background-color .8s ease;pointer-events:none}
-.tour-head{position:relative;width:100%;height:96px;flex:none;text-align:center}
-.tour-t{position:absolute;inset:0;opacity:0;filter:blur(12px);transform:translateY(10px) scale(.97);transition:opacity .5s ease,filter .5s ease,transform .5s ease;pointer-events:none}
+.tour.on{display:block;position:relative;padding:0;height:calc(100vh + 6 * 72vh);height:calc(100svh + 6 * 72svh);background:var(--hero)}
+html.tour-first .hero{display:none}
+.tour-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:center;padding:calc(var(--hh,64px) + 14px) 16px 14px;box-sizing:border-box}
+.tour-glow{position:absolute;left:50%;top:55%;width:min(130vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--tg,#6b5cff);opacity:.26;filter:blur(80px);transition:background-color .8s ease;pointer-events:none}
+.tour-head{position:relative;width:100%;max-width:760px;height:var(--th,96px);flex:none;text-align:center}
+.tour-t{position:absolute;left:0;right:0;top:0;opacity:0;filter:blur(12px);transform:translateY(10px) scale(.97);transition:opacity .5s ease,filter .5s ease,transform .5s ease;pointer-events:none}
 .tour-t.on{opacity:1;filter:none;transform:none}
-.tour-t h2{font-size:clamp(25px,7vw,34px);line-height:1.1;letter-spacing:-.025em;margin:0}
-.tour-t h2 .badge.pro{vertical-align:6px;margin-right:4px}
-.tour-t p{margin:8px 0 0;color:var(--muted);font-size:16px}
-.tour-stage{position:relative;flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
-.tour-phone{position:relative;height:min(100%,600px,calc((100vw - 124px) * 2.222));aspect-ratio:1080/2400;padding:5px;border-radius:32px;border:3px solid transparent;box-sizing:border-box;
+.tour-t h2{font-size:clamp(25px,6.8vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0}
+.tour-t h2 .badge.pro{vertical-align:.35em;margin-right:4px}
+.tour-t p{margin:8px 0 0;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+.tour-stage{position:relative;flex:1 1 0;min-height:0;width:100%;max-width:980px;display:flex;justify-content:center;align-items:center}
+.tour-phone,.tour-live{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.tour-phone{position:relative;flex:none;height:var(--phh,min(100%,640px,calc((100vw - 124px) * 2.222)));aspect-ratio:1080/2400;padding:5px;border-radius:32px;border:3px solid transparent;box-sizing:border-box;
   background:linear-gradient(#030306,#030306) padding-box,linear-gradient(140deg,#f1e9ff 0%,#a68bff 18%,#5b3df5 38%,#21155e 55%,#7d5cff 74%,#ffb3e6 90%,#fff 100%) border-box;
   box-shadow:0 40px 90px -30px rgba(91,61,245,.7),0 0 0 1px rgba(255,255,255,.25)}
+.tour-live{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none}
+.tour-live .stage{flex:none;margin:0;transform:scale(var(--ls,1))}
+.tour.c0 .tour-phone{opacity:0;transform:scale(.92)}
+.tour:not(.c0) .tour-live{opacity:0;transform:scale(1.06)}
 .tour-scr{position:relative;width:100%;height:100%}
 .tour-ch{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
 .tour-ch.on{opacity:1;visibility:visible;transition:opacity .45s ease}
@@ -538,9 +545,16 @@ h3>.badge.pro{margin:0 6px 0 0}
 .tour-play svg{width:12px;height:12px;fill:var(--fg)}
 .tour-play .i-pause,.tour.playing .tour-play .i-play{display:none}
 .tour.playing .tour-play .i-pause{display:inline}
-}
-@media (max-width:1023.98px) and (prefers-reduced-motion:reduce){
-.tour-t,.tour-ch,.tour-img,.tour-ch.on .tour-pop{transition:opacity .2s ease}
+.tour-foot{flex:none;width:100%;text-align:center;padding-top:14px;position:relative;z-index:2}
+.tour-foot .sbadges{margin:0 auto;gap:8px}
+.tour-foot .sb-cap{font-size:10px}.tour-foot .sb-group{gap:4px}
+.tour-foot .sbtn.soon{width:114px;height:38px;padding:0 8px;gap:6px;border-radius:8px}
+.tour-foot .sbtn.soon .sbi{width:20px;height:20px;border-radius:5px}
+.tour-foot .sbtn.soon b{font-size:13px}.tour-foot .sbtn.soon small{font-size:9px}
+.tour-foot .sb-row{gap:6px;flex-wrap:nowrap}
+@media (min-width:700px){.tour-foot .sbadges{flex-direction:row;justify-content:center;gap:14px}.tour-foot .sbtn.soon{width:140px;height:48px}.tour-rail{right:max(0px,calc(50% - 330px))}}
+@media (prefers-reduced-motion:reduce){
+.tour-t,.tour-ch,.tour-img,.tour-ch.on .tour-pop,.tour-phone,.tour-live{transition:opacity .2s ease}
 .tour-t{filter:none;transform:none}.tour-img{transform:none}.tour-ch.on .tour-pop{transform:none}
 }
 </style>
@@ -625,7 +639,8 @@ h3>.badge.pro{margin:0 6px 0 0}
 <!-- tour --><section class="tour" id="tour">
   <div class="tour-pin">
     <div class="tour-head">
-      <div class="tour-t on"><h2>Głos zostaje w telefonie</h2><p>Działa bez internetu</p></div>
+      <div class="tour-t on"><h2>Mów.<br>Pisar pisze.</h2><p>Dyktowanie jest darmowe na zawsze. Bez reklam i bez konta.</p></div>
+      <div class="tour-t"><h2>Głos zostaje w telefonie</h2><p>Działa bez internetu</p></div>
       <div class="tour-t"><h2>Własny słownik</h2><p>Imiona i nazwy bez błędów</p></div>
       <div class="tour-t"><h2><span class="badge pro"><span class="mi">lock</span>Pro</span> Wiadomości głosowe na tekst</h2><p>Czytasz szybciej, niż słuchasz</p></div>
       <div class="tour-t"><h2><span class="badge pro"><span class="mi">lock</span>Pro</span> Tekst z obrazków</h2><p>Ze zrzutów ekranu i zdjęć</p></div>
@@ -634,18 +649,21 @@ h3>.badge.pro{margin:0 6px 0 0}
     </div>
     <div class="tour-stage">
       <div class="tour-phone"><div class="tour-scr">
-      <div class="tour-ch on"><img class="tour-img" data-src="/assets/tour/pl/@-2.webp" alt=""><img class="tour-pop" data-src="/assets/tour/pl/@-2-0.webp" alt="" style="left:4.07%;top:16.83%;width:91.95%;height:21.88%"><img class="tour-pop" data-src="/assets/tour/pl/@-2-1.webp" alt="" style="left:2.22%;top:54.83%;width:95.56%;height:5.09%"></div>
+      <div class="tour-ch on"></div>
+      <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/pl/@-2.webp" alt=""><img class="tour-pop" data-src="/assets/tour/pl/@-2-0.webp" alt="" style="left:4.07%;top:16.83%;width:91.95%;height:21.88%"><img class="tour-pop" data-src="/assets/tour/pl/@-2-1.webp" alt="" style="left:2.22%;top:54.83%;width:95.56%;height:5.09%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/pl/@-5.webp" alt=""><img class="tour-pop" data-src="/assets/tour/pl/@-5-0.webp" alt="" style="left:4.07%;top:48.17%;width:91.95%;height:21.87%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/pl/@-3.webp" alt=""><img class="tour-pop" data-src="/assets/tour/pl/@-3-0.webp" alt="" style="left:4.07%;top:35.62%;width:91.95%;height:14.30%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/pl/@-4.webp" alt=""><img class="tour-pop" data-src="/assets/tour/pl/@-4-0.webp" alt="" style="left:4.07%;top:49.0%;width:91.95%;height:28.79%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/pl/@-6.webp" alt=""><img class="tour-pop" data-src="/assets/tour/pl/@-6-0.webp" alt="" style="left:0.0%;top:54.17%;width:100.00%;height:8.75%"></div>
       <div class="tour-ch"><img class="tour-img" data-src="/assets/tour/pl/@-7.webp" alt=""><img class="tour-pop" data-src="/assets/tour/pl/@-7-0.webp" alt="" style="left:4.07%;top:27.21%;width:91.95%;height:9.12%"></div>
       </div></div>
+      <div class="tour-live"></div>
       <div class="tour-rail">
-        <div class="tour-dots"><button type="button" aria-label="Rozdział 1: Głos zostaje w telefonie"><i></i></button><button type="button" aria-label="Rozdział 2: Własny słownik"><i></i></button><button type="button" aria-label="Rozdział 3: Wiadomości głosowe na tekst"><i></i></button><button type="button" aria-label="Rozdział 4: Tekst z obrazków"><i></i></button><button type="button" aria-label="Rozdział 5: Mów po polsku"><i></i></button><button type="button" aria-label="Rozdział 6: Schowek pod ręką"><i></i></button></div>
+        <div class="tour-dots"><button type="button" aria-label="Rozdział 1: Mów. Pisar pisze."><i></i></button><button type="button" aria-label="Rozdział 2: Głos zostaje w telefonie"><i></i></button><button type="button" aria-label="Rozdział 3: Własny słownik"><i></i></button><button type="button" aria-label="Rozdział 4: Wiadomości głosowe na tekst"><i></i></button><button type="button" aria-label="Rozdział 5: Tekst z obrazków"><i></i></button><button type="button" aria-label="Rozdział 6: Mów po polsku"><i></i></button><button type="button" aria-label="Rozdział 7: Schowek pod ręką"><i></i></button></div>
         <button type="button" class="tour-play" data-play="Odtwórz" data-pause="Pauza" aria-label="Odtwórz"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3.2v9.6L12.6 8z"/><path class="i-pause" d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z"/></svg></button>
       </div>
     </div>
+    <div class="tour-foot"></div>
   </div>
 </section><!-- /tour -->
 
@@ -873,8 +891,8 @@ h3>.badge.pro{margin:0 6px 0 0}
   function show(el,op,sc,origin){el.style.opacity=op;el.style.transform=sc;if(origin)el.style.transformOrigin=origin}
   function tapAt(el,p,dx,dy){
     if(p<=0||p>=1){touch.style.opacity=0;return}
-    var a=el.getBoundingClientRect(),b=scr.getBoundingClientRect();
-    touch.style.left=(a.left-b.left+(dx==null?a.width/2:dx))+'px';touch.style.top=(a.top-b.top+(dy==null?a.height/2:dy))+'px';
+    var a=el.getBoundingClientRect(),b=scr.getBoundingClientRect(),z=b.width/scr.offsetWidth||1;  /* телефон в «Туре» уменьшен: координаты в его px */
+    touch.style.left=((a.left-b.left+(dx==null?a.width/2:dx))/z)+'px';touch.style.top=((a.top-b.top+(dy==null?a.height/2:dy))/z)+'px';
     touch.style.opacity=(.28*(1-p)).toFixed(3);touch.style.transform='scale('+(.4+.9*p).toFixed(3)+')';
   }
   var inm=document.getElementById('inmsg'),outm=document.getElementById('outmsg'),inm2=document.getElementById('inmsg2'),sendb=document.getElementById('sendbtn');
@@ -955,36 +973,48 @@ h3>.badge.pro{margin:0 6px 0 0}
 })();
 </script>
 <script>
-/* «Тур» на телефоне: глава по прокрутке раздела, точки справа переходят к главе, ▶ листает главы сама.
-   Слушает прокрутку только пока раздел рядом с экраном; картинки грузит по главам, на ПК не грузит ничего. */
+/* «Тур»: глава по прокрутке раздела, точки справа переходят к главе, ▶ листает главы сама.
+   Глава 1 — живая диктовка: сюда переносится телефон из шапки, под телефон — значки магазинов и строка про бесплатность.
+   Слушает прокрутку, только пока раздел на экране; картинки грузит по главам, на тему (светлая/тёмная) свои. */
 (function(){
   var t=document.getElementById('tour');
   if(!t||!('IntersectionObserver' in window)||!window.requestAnimationFrame)return;
-  var mq=matchMedia('(max-width:1023.98px)'),dk=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement;
+  var dk=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement;
   var q=function(s){return [].slice.call(t.querySelectorAll(s))};
   var heads=q('.tour-t'),chs=q('.tour-ch'),dots=q('.tour-dots button'),play=t.querySelector('.tour-play'),scr=t.querySelector('.tour-scr');
+  var live=t.querySelector('.tour-live'),stageBox=t.querySelector('.tour-stage'),foot=t.querySelector('.tour-foot');
+  var hero=document.querySelector('.hero'),stage=hero&&hero.querySelector('.stage');
   var N=chs.length,cur=-1,raf=0,timer=0,got=[];
-  var COL=['#6b5cff','#3d8bff','#a25cff','#ff6fae','#22b3a0','#f5a524'];
+  var COL=['#7d5cff','#6b5cff','#3d8bff','#a25cff','#ff6fae','#22b3a0','#f5a524'];
   t.querySelector('.tour-pin').insertAdjacentHTML('afterbegin','<div class="tour-glow" aria-hidden="true"></div>');
-  t.classList.add('on');
+  if(stage)live.appendChild(stage);
+  var sb=hero&&hero.querySelector('.sbadges');if(sb)foot.appendChild(sb);  /* строка «бесплатно» уже подписью первой главы */
+  root.classList.add('tour-first');t.classList.add('on');
   function theme(){var a=root.getAttribute('data-theme');return a==='dark'||(a!=='light'&&dk.matches)?'dark':'light'}
   function load(i){
-    if(!mq.matches||!chs[i])return;got[i]=1;var th=theme();
+    if(!chs[i])return;got[i]=1;var th=theme();
     chs[i].querySelectorAll('img').forEach(function(m){var s=m.getAttribute('data-src').replace('@',th);if(m.getAttribute('src')!==s)m.src=s});
   }
   function reload(){got.forEach(function(v,i){if(v)load(i)})}
-  function fit(i){  /* выноска растёт из своего места на экране и встаёт по центру между краем и шкалой */
-    var r=scr.getBoundingClientRect(),vw=root.clientWidth,L=16,R=vw-58,cx=(L+R)/2;
+  function lay(){  /* высота заголовка — по самой длинной главе; телефон диктовки 340×560 — в место между заголовком и значками */
+    var th=0;heads.forEach(function(e){th=Math.max(th,e.offsetHeight)});t.style.setProperty('--th',th+'px');
+    var r=stageBox.getBoundingClientRect();t.style.setProperty('--phh',Math.round(Math.max(200,Math.min(r.height,640,(root.clientWidth-124)*2.222)))+'px');
+    if(!stage)return;
+    var k=Math.min(1.08,(r.height-6)/564,(Math.min(r.width,innerWidth)-100)/340);live.style.setProperty('--ls',Math.max(.5,k).toFixed(3));
+  }
+  function fit(i){  /* выноска растёт из своего места на экране и встаёт по центру, не заходя на шкалу */
+    var r=scr.getBoundingClientRect(),rail=t.querySelector('.tour-rail').getBoundingClientRect(),vw=root.clientWidth;
+    var L=Math.max(16,r.left-(rail.left-8-r.right)),R=Math.min(rail.left-8,vw-16),cx=(L+R)/2;
     chs[i].querySelectorAll('.tour-pop').forEach(function(m,k){
       var x=r.left+r.width*parseFloat(m.style.left)/100,w=r.width*parseFloat(m.style.width)/100;
-      var s=Math.max(1.04,Math.min(1.4,(R-L)/w));
+      var s=Math.max(1.04,Math.min(1.5,(R-L)/w));
       m.style.setProperty('--to','translateX('+Math.round(cx-(x+w/2))+'px) scale('+s.toFixed(3)+')');
       m.style.setProperty('--d',(k*.18)+'s');
     });
   }
   function set(i,p){
     if(i!==cur){
-      cur=i;
+      cur=i;t.classList.toggle('c0',i===0);
       heads.forEach(function(e,j){e.classList.toggle('on',j===i)});
       chs.forEach(function(e,j){e.classList.toggle('on',j===i)});
       dots.forEach(function(e,j){e.classList.toggle('on',j===i);if(j!==i)e.style.removeProperty('--p')});
@@ -993,18 +1023,18 @@ h3>.badge.pro{margin:0 6px 0 0}
     }
     dots[i].style.setProperty('--p',p.toFixed(3));
   }
-  function span(){return t.offsetHeight-innerHeight}
   var hd=document.querySelector('header.hd'),hh=-1;
-  function head(){var h=hd?Math.round(hd.getBoundingClientRect().bottom):64;if(h!==hh){hh=h;t.style.setProperty('--hh',h+'px')}}  /* шапка выше, когда над ней подсказка о языке */
+  function head(){var h=hd?Math.round(hd.getBoundingClientRect().bottom):64;if(h!==hh){hh=h;t.style.setProperty('--hh',h+'px');lay()}}  /* шапка выше, когда над ней подсказка о языке */
+  function span(){return t.offsetHeight-innerHeight}
   function tick(){raf=0;head();var r=t.getBoundingClientRect(),sp=span();if(!(sp>0))return;var x=Math.min(Math.max(-r.top/sp,0),.9999)*N,i=Math.floor(x);set(i,x-i)}
   function onScroll(){if(!raf)raf=requestAnimationFrame(tick)}
   function go(i){var top=t.getBoundingClientRect().top+scrollY;scrollTo({top:Math.round(top+(i+.08)/N*span()),behavior:'smooth'})}
-  function stop(){if(!timer)return;clearInterval(timer);timer=0;t.classList.remove('playing');play.setAttribute('aria-label',play.getAttribute('data-play'))}
+  function stop(){if(!timer)return;clearTimeout(timer);timer=0;t.classList.remove('playing');play.setAttribute('aria-label',play.getAttribute('data-play'))}
+  function next(){timer=setTimeout(function(){if(cur>=N-1)stop();else{go(cur+1);next()}},cur===0?7000:3200)}  /* диктовка идёт дольше */
   function start(){
     var r=t.getBoundingClientRect();
-    if(cur>=N-1||r.top>0||r.bottom<innerHeight)go(0);
-    t.classList.add('playing');play.setAttribute('aria-label',play.getAttribute('data-pause'));
-    timer=setInterval(function(){if(cur>=N-1)stop();else go(cur+1)},3200);
+    if(cur>=N-1||r.top>1||r.bottom<innerHeight)go(0);
+    t.classList.add('playing');play.setAttribute('aria-label',play.getAttribute('data-pause'));next();
   }
   play.addEventListener('click',function(){timer?stop():start()});
   dots.forEach(function(d,i){d.addEventListener('click',function(){stop();go(i)})});
@@ -1013,10 +1043,10 @@ h3>.badge.pro{margin:0 6px 0 0}
     if(es[0].isIntersecting){load(0);load(1);addEventListener('scroll',onScroll,{passive:true});tick()}
     else{removeEventListener('scroll',onScroll);stop()}
   },{rootMargin:'60% 0px'}).observe(t);
-  addEventListener('resize',function(){if(cur>=0)fit(cur)});
+  addEventListener('resize',function(){lay();if(cur>=0)fit(cur)});
   new MutationObserver(reload).observe(root,{attributes:true,attributeFilter:['data-theme']});
   if(dk.addEventListener)dk.addEventListener('change',reload);
-  if(mq.addEventListener)mq.addEventListener('change',function(){if(mq.matches&&cur>=0){load(cur);load(cur+1);fit(cur)}});
+  lay();tick();addEventListener('load',function(){lay();if(cur>=0)fit(cur)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);
 })();
 </script>
 </body>

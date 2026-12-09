@@ -165,8 +165,8 @@ def home(lang, L):
     assert len(SHOW_T.findall(s)) == len(H['shows']) == 4
     s = SHOW_T.sub(lambda m: m.group(1) + '{}</h3><p>{}</p></div>'.format(*next(shows)), s)
     s = sub1(s, '/assets/shots/app/ru/', f'/assets/shots/app/{lang}/', 4)  # экраны телефона у блоков Pro на своём языке
-    s = tour.fill(s, lang)
     s = HERO_NOTE.sub(lambda m: m.group(1) + H['hero_note'] + m.group(2), s, count=1)
+    s = tour.fill(s, lang)  # после шапки: заголовок первой главы — её h1 и .note на своём языке
     s = layout.fill_stores(s, layout.badges(lang, L.GET['soon'], L.GET['russia']))
     P = H['price']
     li = lambda xs: ''.join(f'\n          <li>{x}</li>' for x in xs)
