@@ -511,8 +511,8 @@ html.tour-first .hero{display:none}
 .tour-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:center;padding:calc(var(--hh,64px) + 14px) 16px 14px;box-sizing:border-box}
 .tour-glow{position:absolute;left:50%;top:55%;width:min(130vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--tg,#6b5cff);opacity:.26;filter:blur(80px);transition:background-color .8s ease;pointer-events:none}
 .tour-head{position:relative;width:100%;max-width:760px;height:var(--th,96px);flex:none;text-align:center}
-.tour-t{position:absolute;left:0;right:0;top:0;opacity:0;filter:blur(12px);transform:translateY(10px) scale(.97);transition:opacity .5s ease,filter .5s ease,transform .5s ease;pointer-events:none}
-.tour-t.on{opacity:1;filter:none;transform:none}
+.tour-t{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .35s ease;pointer-events:none}  /* без размытия: текст всегда чёткий */
+.tour-t.on{opacity:1;transform:none;transition-delay:.12s}
 .tour-t h2{font-size:clamp(25px,6.8vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0}
 .tour-t h2 .badge.pro{vertical-align:.35em;margin-right:4px}
 .tour-t p{margin:8px 0 0;color:var(--muted);font-size:clamp(15px,2vw,18px)}
@@ -526,10 +526,9 @@ html.tour-first .hero{display:none}
 .tour-scr::after{content:"";position:absolute;z-index:6;top:1.05%;left:50%;width:3.4%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(circle at 38% 36%,#3a4466 0 14%,#0c0d14 34%,#000 70%);box-shadow:0 0 0 1.5px #111}
 .tour-scr{position:relative;width:100%;height:100%}
-.tour-ch{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
-.tour-ch.on{opacity:1;visibility:visible;transition:opacity .45s ease}
-.tour-img{display:block;width:100%;height:100%;border-radius:calc(var(--rad,32px) - var(--bz,8px));background:#12142e;transform:scale(1.035);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.tour-ch.on .tour-img{transform:none}
+.tour-ch{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.tour-ch.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+.tour-img{display:block;width:100%;height:100%;border-radius:calc(var(--rad,32px) - var(--bz,8px));background:#12142e}
 .tour-pop{position:absolute;border-radius:12px;opacity:0;transform:none;box-shadow:0 0 0 rgba(10,8,40,0)}
 .tour-ch.on .tour-pop{opacity:1;transform:var(--to,none);box-shadow:0 22px 44px -10px rgba(10,8,40,.6);
   transition:opacity .2s ease calc(.35s + var(--d,0s)),transform .75s cubic-bezier(.25,1.35,.4,1) calc(.5s + var(--d,0s)),box-shadow .75s ease calc(.5s + var(--d,0s))}
@@ -559,7 +558,7 @@ html.tour-first .hero{display:none}
 @media (min-width:700px){.tour-foot .sbadges{flex-direction:row;justify-content:center;gap:14px}.tour-foot .sbtn.soon{width:140px;height:48px}.tour-rail{right:max(0px,calc(50% - 330px))}}
 @media (prefers-reduced-motion:reduce){
 .tour-t,.tour-ch,.tour-img,.tour-ch.on .tour-pop{transition:opacity .2s ease}
-.tour-t{filter:none;transform:none}.tour-img{transform:none}.tour-ch.on .tour-pop{transform:none}
+.tour-t{transform:none}.tour-ch.on .tour-pop{transform:none}
 }
 </style>
 <script>
