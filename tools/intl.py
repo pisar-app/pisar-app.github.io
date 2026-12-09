@@ -8,7 +8,7 @@ import sys, os, re, json, html, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from i18n import SITE, EMAIL, FOOT, t, social_urls
-import nav, footer, toc
+import nav, footer, toc, tour
 import pages as layout
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -140,6 +140,7 @@ def one(rx, s, new):
 def home(lang, L):
     H = L.HOME
     s = rd('index.html')
+    s = tour.fill(s, None)  # «Тур» ставится в конце на своём языке, переводчик главной его не трогает
     for key, ru in HOME_SRC:
         s = sub1(s, ru, H[key])
     # переписка в телефоне: имя, ответ (он же набранный текст) и «✓ N слов»
@@ -164,6 +165,7 @@ def home(lang, L):
     assert len(SHOW_T.findall(s)) == len(H['shows']) == 4
     s = SHOW_T.sub(lambda m: m.group(1) + '{}</h3><p>{}</p></div>'.format(*next(shows)), s)
     s = sub1(s, '/assets/shots/app/ru/', f'/assets/shots/app/{lang}/', 4)  # экраны телефона у блоков Pro на своём языке
+    s = tour.fill(s, lang)
     s = HERO_NOTE.sub(lambda m: m.group(1) + H['hero_note'] + m.group(2), s, count=1)
     s = layout.fill_stores(s, layout.badges(lang, L.GET['soon'], L.GET['russia']))
     P = H['price']
