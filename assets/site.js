@@ -59,3 +59,4 @@
   if (!h || !d || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) { h.classList.toggle('dl-on', es[0].isIntersecting); }, { rootMargin: '-72px 0px 0px 0px' }).observe(d);
 })();
+

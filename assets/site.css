@@ -67,12 +67,6 @@ html{scroll-padding-top:88px}
 }
 @media (max-width:420px){.plat a{padding:0 9px;font-size:13.5px}.plat small{font-size:9.5px}.hd-bar{gap:6px}}
 /* подвал: список языков */
-.flangs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
-.flangs h4{margin:0 6px 0 0;font-size:14px;font-weight:600;color:var(--fg)}
-.flangs a{color:var(--muted);transition:color .15s}
-.flangs a:hover,.flangs a.on{color:var(--fg)}
-.flangs a.on{font-weight:600}
-.flangs .off{color:var(--muted);opacity:.5}
 
 /* Плашка Boosty: подвал и конец статей */
 .boosty{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:9px 16px 9px 13px;border-radius:10px;background:#F15F2C;color:#fff!important;font-weight:600;font-size:14px;line-height:1;text-decoration:none;transition:background .15s,transform .15s}
@@ -147,14 +141,6 @@ section.ahead{padding-bottom:calc(var(--sec-y) / 2)}
 .pdoc h2:first-child{margin-top:0}
 .legal main h1{margin-bottom:var(--sub-y)}
 
-/* Значки магазинов (09.12): логотип и текст по центру кнопки (поля слева и справа равны), в ряду все одной ширины и высоты.
-   В «туре» на главной: четыре в ряд только от 760 px, уже 2 × 2; три уже 560 px: два сверху, третий по центру той же ширины. */
-.sbtn{justify-content:center}
-@media (max-width:759px){.tour-foot .sbadges.n4{grid-auto-flow:row;grid-template-columns:1fr 1fr;max-width:400px}}
-@media (max-width:559px){
-  .tour-foot .sbadges.n3{grid-auto-flow:row;grid-template-columns:1fr 1fr;max-width:400px}
-  .tour-foot .sbadges.n3 .sbtn:last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - 4px)}
-}
 /* длинные слова (немецкий, болгарский) в заголовках и карточках переносятся, а не вылезают за край */
 h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 /* подвал отступает от последней секции так же, как секции между собой */
@@ -171,3 +157,14 @@ header.hd a.getbtn{padding-left:11px;padding-right:11px}
 section > h2:first-child{margin-top:0}
 html .legal{padding-bottom:var(--sec-y)}
 .post section.bsec > h2:first-child{margin-top:0}
+
+/* подвал: три колонки (логотип, документы, связь); меню и языки только в шапке */
+.fcols{grid-template-columns:1.6fr 1fr 1.3fr}
+@media (max-width:900px){.fcols{grid-template-columns:1fr 1fr}.fcols .fbrand{grid-column:1/-1}}
+@media (max-width:520px){.fcols{grid-template-columns:1fr}}
+/* кнопки магазинов: ширина по надписи, поля по 12 px слева и справа у каждой, высота у всех одна (решение 09.12) */
+.sbtn,.tour-foot .sbtn{width:max-content;padding:0 12px;justify-content:flex-start}
+.sbadges{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.sbadges .sb-group,.sbadges .sb-row{display:contents}.sbadges .sb-cap{display:none}
+.tour-foot .sbadges{display:flex;width:100%;margin-top:0}
+@media (min-width:1024px){.hero>.wrap>.sbadges{justify-content:flex-start}.hero.phero>.wrap>.sbadges{justify-content:center}}

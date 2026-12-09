@@ -2,11 +2,14 @@
 // Проверка вёрстки после сборки: один headless Chrome проходит страницы сайта на нескольких ширинах и ищет
 //   hscroll  горизонтальную прокрутку страницы;
 //   overflow текст, вылезающий из кнопки или заголовка (scrollWidth > clientWidth, дети за краем кнопки);
-//   row      кнопки в одном ряду разной ширины или высоты;
+//   row      кнопки в одном ряду разной высоты;
 //   asym     несимметричный внутренний отступ у кнопки (слева и справа разница больше 2 px);
-//   gap      пустое место по вертикали между соседними видимыми блоками больше порога.
+//   gap      пустое место по вертикали между соседними видимыми блоками больше порога;
+//   cover    кнопка, ссылка, поле, строка текста или выноска тура закрыта другим видимым элементом (страница листается
+//            экранами, в каждой точке проверяется, что сверху сам элемент; в «туре» каждая глава отдельно, выноски
+//            после увеличения не должны налезать друг на друга).
 // Зависимостей нет: свой маленький сервер для папки сайта и Chrome DevTools Protocol через встроенный WebSocket (Node 22+).
-// Запуск из корня сайта:  node tools/layout_check.mjs [--widths=360,375] [--pages=/,/ru/pro/] [--max=20]
+// Запуск из корня сайта:  node tools/layout_check.mjs [--widths=360,375] [--pages=/,/ru/pro/] [--max=20] [--cover=375,1280]
 // Код выхода 1, если нашлись ошибки. Chrome и сервер закрываются в любом случае.
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -18,6 +21,7 @@ const ROOT = process.cwd();
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
 const WIDTHS = arg('widths', '360,375,414,570,768,1024,1280,1440').split(',').map(Number);
 const MAX = Number(arg('max', '25'));
+const COVER = arg('cover', '375,1280').split(',').map(Number);  // наложения: страница листается целиком, поэтому две ширины (телефон и ПК)
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // Порог пустоты: на телефоне 64 px (секция 32 + 32), на планшете 112, на ПК 144 (секция 64 + 64 и поля карточек)
 const GAP = w => (w < 768 ? 64 : w < 1100 ? 112 : 144);
@@ -124,7 +128,7 @@ function pageCheck(GAPMAX) {
   // row: кнопки одной группы на одной высоте
   const groups = new Map();
   for (const e of buttons.filter(e => e.matches('.sbtn,.btn'))) {
-    const box = e.closest('.sbadges,.sb-row,.cta,.btns,.hero-cta') || e.parentElement;
+    const box = e.closest('.sbadges,.cta,.btns,.hero-cta') || e.parentElement;
     const k = box; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e);
   }
   for (const [, list] of groups) {
@@ -133,12 +137,12 @@ function pageCheck(GAPMAX) {
     for (const e of list) { const t = Math.round(e.getBoundingClientRect().top); const k = [...rows.keys()].find(x => Math.abs(x - t) < 4) ?? t; if (!rows.has(k)) rows.set(k, []); rows.get(k).push(e); }
     const all = list.map(e => e.getBoundingClientRect());
     const ws_ = all.map(r => Math.round(r.width)), hs = all.map(r => Math.round(r.height));
-    if (list.every(e => e.matches('.sbtn')) && (Math.max(...ws_) - Math.min(...ws_) > 1 || Math.max(...hs) - Math.min(...hs) > 1))
-      out.push(['row', `${list.length} значка магазинов у ${Y(all[0])}: ширины ${[...new Set(ws_)].join('/')}, высоты ${[...new Set(hs)].join('/')}`]);
+    if (list.every(e => e.matches('.sbtn')) && Math.max(...hs) - Math.min(...hs) > 1)  // значки: ширина по надписи, высота одна
+      out.push(['row', `${list.length} значка магазинов у ${Y(all[0])}: высоты ${[...new Set(hs)].join('/')}`]);
     else for (const [, row] of rows) {
       if (row.length < 2) continue;
       const rr = row.map(e => e.getBoundingClientRect()), w2 = rr.map(r => Math.round(r.width)), h2 = rr.map(r => Math.round(r.height));
-      if (Math.max(...h2) - Math.min(...h2) > 1 || (row.every(e => e.matches('.sbtn')) && Math.max(...w2) - Math.min(...w2) > 1))
+      if (Math.max(...h2) - Math.min(...h2) > 1)
         out.push(['row', `${row.map(name).join(' | ')} у ${Y(rr[0])}: ширины ${w2.join('/')}, высоты ${h2.join('/')}`]);
     }
   }
@@ -191,6 +195,73 @@ function pageCheck(GAPMAX) {
   return out;
 }
 
+// ---------- наложения (асинхронно: страница листается) ----------
+async function coverCheck() {
+  const W = innerWidth, H = innerHeight, out = [], seen = new Set();
+  const css = e => getComputedStyle(e);
+  const shown = e => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
+    for (let x = e; x && x !== document.documentElement; x = x.parentElement) { const c = css(x); if (c.display === 'none' || c.visibility === 'hidden' || parseFloat(c.opacity) < 0.05) return false; } return true; };
+  const name = e => { const t = (e.innerText || e.getAttribute('aria-label') || e.getAttribute('data-src') || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+    return e.tagName.toLowerCase() + (e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : '') + (t ? ` «${t}»` : ''); };
+  const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const hd = document.querySelector('header.hd');
+  const fixedTop = () => { let b = 0; for (const e of document.querySelectorAll('header.hd,.lhint')) if (shown(e) && css(e).position === 'fixed') b = Math.max(b, e.getBoundingClientRect().bottom); return b; };
+  const INTER = 'a[href],button,input,select,textarea,summary,.sbtn,img.tour-pop';
+  const targets = () => { const set = new Set([...document.querySelectorAll(INTER)]);
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() ? 1 : 2 });
+    for (let n; (n = tw.nextNode());) if (n.parentElement && !/^(SCRIPT|STYLE|NOSCRIPT|TITLE)$/.test(n.parentElement.tagName)) set.add(n.parentElement);
+    return [...set].filter(e => !(hd && hd.contains(e)) && css(e).position !== 'fixed'); };
+  const pts = e => {  // точки внутри: у текста середины строк, у остального середина и четыре точки на четверти от краёв
+    const own = [...e.childNodes].filter(c => c.nodeType === 3 && c.textContent.trim());
+    if (own.length && !e.matches(INTER)) { const p = []; for (const c of own) { const g = document.createRange(); g.selectNodeContents(c);
+      for (const q of g.getClientRects()) if (q.width > 4) p.push([q.left + q.width / 2, q.top + q.height / 2], [q.left + 2, q.top + q.height / 2], [q.right - 2, q.top + q.height / 2]); } return p; }
+    const r = e.getBoundingClientRect(), p = [[.5, .5], [.25, .25], [.75, .25], [.25, .75], [.75, .75]].map(([a, b]) => [r.left + r.width * a, r.top + r.height * b]);
+    if (e.matches('img.tour-pop')) for (let x = r.left + 3; x < r.right - 2; x += 2) for (const b of [.3, .5, .7]) p.push([x, r.top + r.height * b]);  // выноска: частая сетка, узкие полосы тоже ловятся
+    return p; };
+  const test = (e, top) => {
+    if (seen.has(e) || !shown(e) || css(e).pointerEvents === 'none') return;
+    const dt = e.closest('details'); if (dt && !dt.open && !e.closest('summary')) return;  // текст закрытого ответа не нарисован
+    const r = e.getBoundingClientRect(); if (r.top < top || r.bottom > H || r.left < 0 || r.right > W) return;
+    seen.add(e);
+    for (const [x, y] of pts(e)) {
+      if (y < top || y > H) continue;
+      const h = document.elementFromPoint(x, y);
+      if (!h || h === e || e.contains(h) || !shown(h)) continue;
+      if (h.contains(e)) { if (css(h).pointerEvents !== 'none') { out.push(['cover', `${name(e)} у ${Math.round(r.top + scrollY)}: сверху рисуется часть ${name(h)} (рамка, ::before/::after)`]); break; } continue; }
+      out.push(['cover', `${name(e)} у ${Math.round(r.top + scrollY)}: закрыт ${name(h)}`]); break;
+    }
+  };
+  // тур: каждая глава отдельно, выноски после увеличения
+  const tour = document.querySelector('.tour');
+  if (tour && shown(tour)) {
+    const dots = [...tour.querySelectorAll('.tour-dots button')];
+    tour.scrollIntoView(); await frame();
+    for (let i = 0; i < dots.length; i++) {
+      dots[i].click(); await sleep(900);  // выноски встают за 0,5 с после задержки
+      const pops = [...tour.querySelectorAll('.tour-ch.on .tour-pop')].filter(shown);
+      for (let a = 0; a < pops.length; a++) for (let b = a + 1; b < pops.length; b++) {
+        const p = pops[a].getBoundingClientRect(), q = pops[b].getBoundingClientRect();
+        const ix = Math.min(p.right, q.right) - Math.max(p.left, q.left), iy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
+        if (ix > 0 && iy > -4) out.push(['cover', `тур, глава ${i + 1}: ${name(pops[a])} и ${name(pops[b])} ${iy > 0 ? 'налезают друг на друга на ' + Math.round(iy) : 'ближе 4'} px`]);
+      }
+      const top = fixedTop();
+      for (const e of targets()) if (tour.contains(e)) { seen.delete(e); test(e, top); }
+    }
+    for (const e of tour.querySelectorAll('*')) seen.add(e);
+  }
+  // остальная страница: экран за экраном
+  const step = Math.max(200, H - 140);
+  for (let y = 0; ; y += step) {
+    scrollTo(0, y); await frame();
+    const top = fixedTop();
+    for (const e of targets()) test(e, top);
+    if (y + H >= document.documentElement.scrollHeight) break;
+  }
+  scrollTo(0, 0);
+  return out;
+}
+
 // ---------- прогон ----------
 const found = [];
 const t0 = Date.now();
@@ -204,6 +275,10 @@ for (const w of WIDTHS) {
     const r = await send('Runtime.evaluate', { expression: `(${pageCheck})(${GAP(w)})`, returnByValue: true }, S);
     if (r.exceptionDetails) { found.push(['error', w, p, r.exceptionDetails.exception?.description?.split('\n')[0] || 'ошибка скрипта']); continue; }
     for (const [k, msg] of r.result.value) found.push([k, w, p, msg]);
+    if (!COVER.includes(w)) continue;
+    const c = await send('Runtime.evaluate', { expression: `(${coverCheck})()`, awaitPromise: true, returnByValue: true }, S);
+    if (c.exceptionDetails) { found.push(['error', w, p, c.exceptionDetails.exception?.description?.split('\n')[0] || 'ошибка скрипта']); continue; }
+    for (const [k, msg] of c.result.value) found.push([k, w, p, msg]);
   }
 }
 cleanup();
@@ -211,7 +286,7 @@ cleanup();
 // ---------- отчёт ----------
 const by = {};
 for (const f of found) (by[f[0]] ||= []).push(f);
-const NAMES = { hscroll: 'горизонтальная прокрутка', overflow: 'текст за краем', row: 'разный размер в ряду', asym: 'несимметричный отступ', gap: 'пустота по вертикали', error: 'ошибка проверки' };
+const NAMES = { hscroll: 'горизонтальная прокрутка', overflow: 'текст за краем', row: 'разный размер в ряду', asym: 'несимметричный отступ', gap: 'пустота по вертикали', cover: 'наложение', error: 'ошибка проверки' };
 console.log(`layout_check: ${PAGES.length} стр. × ${WIDTHS.length} ширин, ${Math.round((Date.now() - t0) / 1000)} с, ошибок ${found.length}`);
 for (const k of Object.keys(by)) {
   console.log(`\n${NAMES[k] || k}: ${by[k].length}`);
