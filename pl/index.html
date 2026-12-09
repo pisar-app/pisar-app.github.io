@@ -507,7 +507,7 @@ h3>.badge.pro{margin:0 6px 0 0}
    Разметка: tools/tour.py; без скрипта и на ПК (от 1024 px) раздела нет. */
 .tour{display:none}
 @media (max-width:1023.98px){
-.tour.on{display:block;position:relative;padding:0;height:calc(100svh + 6 * 72svh)}
+.tour.on{display:block;position:relative;padding:0;height:calc(100vh + 6 * 72vh);height:calc(100svh + 6 * 72svh)}  /* svh: Chrome 108+, старым vh */
 .tour-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:center;padding:calc(var(--hh,64px) + 14px) 16px 22px;box-sizing:border-box}
 .tour-glow{position:absolute;left:50%;top:60%;width:130vw;height:130vw;margin:-65vw 0 0 -65vw;border-radius:50%;background:var(--tg,#6b5cff);opacity:.28;filter:blur(70px);transition:background-color .8s ease;pointer-events:none}
 .tour-head{position:relative;width:100%;height:96px;flex:none;text-align:center}
@@ -533,7 +533,7 @@ h3>.badge.pro{margin:0 6px 0 0}
 .tour-dots button,.tour-play{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tour-dots button{width:30px;height:20px;display:grid;place-items:center}
 .tour-dots i{display:block;width:5px;height:5px;border-radius:3px;background:var(--muted);opacity:.55;transition:height .3s ease,opacity .3s ease}
-.tour-dots button.on i{height:18px;opacity:1;background:linear-gradient(var(--fg) calc(var(--p,0) * 100%),color-mix(in srgb,var(--fg) 30%,transparent) 0)}
+.tour-dots button.on i{height:18px;opacity:1;background:var(--fg);background:linear-gradient(var(--fg) calc(var(--p,0) * 100%),color-mix(in srgb,var(--fg) 30%,transparent) 0)}
 .tour-play{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .tour-play svg{width:12px;height:12px;fill:var(--fg)}
 .tour-play .i-pause,.tour.playing .tour-play .i-play{display:none}
@@ -996,7 +996,7 @@ h3>.badge.pro{margin:0 6px 0 0}
   function span(){return t.offsetHeight-innerHeight}
   var hd=document.querySelector('header.hd'),hh=-1;
   function head(){var h=hd?Math.round(hd.getBoundingClientRect().bottom):64;if(h!==hh){hh=h;t.style.setProperty('--hh',h+'px')}}  /* шапка выше, когда над ней подсказка о языке */
-  function tick(){raf=0;head();var r=t.getBoundingClientRect(),x=Math.min(Math.max(-r.top/span(),0),.9999)*N,i=Math.floor(x);set(i,x-i)}
+  function tick(){raf=0;head();var r=t.getBoundingClientRect(),sp=span();if(!(sp>0))return;var x=Math.min(Math.max(-r.top/sp,0),.9999)*N,i=Math.floor(x);set(i,x-i)}
   function onScroll(){if(!raf)raf=requestAnimationFrame(tick)}
   function go(i){var top=t.getBoundingClientRect().top+scrollY;scrollTo({top:Math.round(top+(i+.08)/N*span()),behavior:'smooth'})}
   function stop(){if(!timer)return;clearInterval(timer);timer=0;t.classList.remove('playing');play.setAttribute('aria-label',play.getAttribute('data-play'))}
