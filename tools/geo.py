@@ -4,6 +4,7 @@
 import sys, os, re, json, html, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nav, footer, pages
+from i18n import SOCIAL, SOCIAL_URLS
 ROOT = sys.argv[1]
 SITE = 'https://pisar-app.ru'
 RUSTORE = 'https://www.rustore.ru/catalog/app/com.pisar.android'
@@ -54,7 +55,8 @@ def text(s):
 ORG = {"@type": "Organization", "@id": ORG_ID, "name": "Pozdnekov Labs", "url": f"{SITE}/",
        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon.png"}, "email": EMAIL,
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL,
-                        "availableLanguage": ["ru", "en"]}}
+                        "availableLanguage": ["ru", "en"]},
+       "sameAs": SOCIAL_URLS}
 DESC = ('Писарь: диктовка в любом поле Android. Распознаёт речь прямо на телефоне, без интернета. '
         'Бесплатно, без рекламы и аккаунта.')
 APP = {"@type": "MobileApplication", "@id": APP_ID, "name": "Писарь",
@@ -233,6 +235,8 @@ order = re.findall(r'href="/ru/blog/([a-z0-9-]+)/"', rd('ru/blog/index.html'))
 rank = {s: i for i, s in reversed(list(enumerate(order)))}
 arts.sort(key=lambda a: rank.get(a[0], 999))
 
+SOC_MD = ', '.join(f'{n} {u}' for _, n, u, _ in SOCIAL) + ', Boosty ' + SOCIAL_URLS[-1]
+
 FACTS_RU = '''- Что это: приложение для Android. Добавляет кнопку диктовки P у любого поля ввода; сказанное печатается туда, где курсор. Это не клавиатура: ваша клавиатура остаётся прежней.
 - Без интернета: речь распознаётся на самом телефоне, звук и текст никуда не отправляются. Интернет нужен один раз, чтобы скачать язык, и ещё для расшифровки файла по ссылке и оплаты Pro.
 - Языки распознавания: 24 европейских, русский особенно точно; можно выбрать «Только русский» (быстрее и точнее).
@@ -242,7 +246,8 @@ FACTS_RU = '''- Что это: приложение для Android. Добавл
 - Требования: Android 10 и новее, 64-битный процессор. Нужно разрешение «Специальные возможности»: через него Писарь видит поле, показывает кнопку и вставляет текст; поля паролей не читает.
 - Ограничения: иногда ошибается в шуме, при быстрой речи и в редких словах (помогает словарь); языки занимают место на телефоне; на старых телефонах медленнее.
 - Где скачать: RuStore ({rustore}). Скоро в Xiaomi GetApps, Huawei AppGallery и Google Play.
-- Разработчик: Pozdnekov Labs. Поддержка: {email}.'''.format(rustore=RUSTORE, email=EMAIL)
+- Разработчик: Pozdnekov Labs. Поддержка: {email}.
+- Соцсети: {soc}.'''.format(rustore=RUSTORE, email=EMAIL, soc=SOC_MD)
 
 FACTS_EN = '''Pisar is an offline voice typing app for Android by Pozdnekov Labs. It adds a dictation button next to any text field (messengers, email, notes, search) and types what you say where the cursor is. It is not a keyboard: your keyboard stays the same.
 - Speech recognition runs entirely on the phone. Audio and text never leave the device; internet is needed only once to download a language, plus for transcribing a file by link and paying for Pro.
@@ -252,7 +257,8 @@ FACTS_EN = '''Pisar is an offline voice typing app for Android by Pozdnekov Labs
 - Pisar Pro is a one-time purchase, no subscription, 7-day free trial: voice messages, audio and video to text, text from screenshots and photos, clipboard history with search, translation while dictating into 22 languages.
 - Requires Android 10+ and a 64-bit CPU. Uses the Android Accessibility Service to see the text field and insert text; never reads password fields.
 - Available on RuStore: {rustore}. Coming to Xiaomi GetApps, Huawei AppGallery and Google Play.
-- Support: {email}. Privacy policy: {site}/en/privacy/'''.format(rustore=RUSTORE, email=EMAIL, site=SITE)
+- Support: {email}. Privacy policy: {site}/en/privacy/
+- Social: {soc}.'''.format(rustore=RUSTORE, email=EMAIL, site=SITE, soc=SOC_MD)
 
 # справка на остальных 8 языках карточек (термины как в карточках магазинов)
 INTL = [

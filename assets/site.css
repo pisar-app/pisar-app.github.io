@@ -107,3 +107,11 @@ a.sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .getbtn{transition:transform .15s,background .15s,opacity .2s}
 header.hd.dl-on .getbtn{opacity:0;pointer-events:none}
+
+/* Соцсети в подвале (tools/i18n.py SOCIAL, social_row): значки цветом текста подвала */
+.fsoc{margin-top:18px}
+.fsoc span{display:block;font-size:13.5px;margin-bottom:8px}
+.fsoc-row{display:flex;flex-wrap:wrap;gap:8px}
+.fcols nav .fsoc-row a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--muted);transition:color .15s,border-color .15s,transform .15s}
+.fcols nav .fsoc-row a:hover{color:var(--fg);border-color:var(--fg);transform:translateY(-1px)}
+.fsoc-row svg{width:18px;height:18px;display:block}
