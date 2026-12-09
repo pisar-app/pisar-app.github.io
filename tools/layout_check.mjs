@@ -2,7 +2,8 @@
 // Проверка вёрстки после сборки: один headless Chrome проходит страницы сайта на нескольких ширинах и ищет
 //   hscroll  горизонтальную прокрутку страницы;
 //   overflow текст, вылезающий из кнопки или заголовка (scrollWidth > clientWidth, дети за краем кнопки);
-//   row      кнопки в одном ряду разной высоты;
+//   row      кнопки в одном ряду разной высоты, значки магазинов в одном блоке разной ширины (больше 2 px);
+//   header   элемент шапки ближе 16 px к правому краю экрана или за ним (шапка fixed, прокрутку не даёт);
 //   asym     несимметричный внутренний отступ у кнопки (слева и справа разница больше 2 px);
 //   gap      пустое место по вертикали между соседними видимыми блоками больше порога;
 //   cover    кнопка, ссылка, поле, строка текста или выноска тура закрыта другим видимым элементом (страница листается
@@ -113,6 +114,9 @@ function pageCheck(GAPMAX) {
       .filter(e => !e.parentElement || e.parentElement.getBoundingClientRect().right <= W + 1).slice(0, 3).map(name);
     out.push(['hscroll', `ширина ${sw} > ${W}: ${wide.join(', ')}`]);
   }
+  // header: шапка закреплена (fixed), прокрутку страницы не даёт, поэтому отдельно: всё в ней не ближе 16 px к правому краю
+  for (const e of document.querySelectorAll('header.hd .hd-bar > *')) { const r = e.getBoundingClientRect();
+    if (r.width > 0 && css(e).display !== 'none' && r.right > W - 16 + 0.5) out.push(['header', `${name(e)}: правый край ${Math.round(r.right)} при ширине ${W} (нужно поле 16 px)`]); }
   const BTN = '.sbtn,.btn,a.getbtn,button:not(.burger):not(.lbtn):not(.tbtn),.badge,summary';
   const buttons = [...document.querySelectorAll(BTN)].filter(shown);
   // overflow
@@ -137,8 +141,8 @@ function pageCheck(GAPMAX) {
     for (const e of list) { const t = Math.round(e.getBoundingClientRect().top); const k = [...rows.keys()].find(x => Math.abs(x - t) < 4) ?? t; if (!rows.has(k)) rows.set(k, []); rows.get(k).push(e); }
     const all = list.map(e => e.getBoundingClientRect());
     const ws_ = all.map(r => Math.round(r.width)), hs = all.map(r => Math.round(r.height));
-    if (list.every(e => e.matches('.sbtn')) && Math.max(...hs) - Math.min(...hs) > 1)  // значки: ширина по надписи, высота одна
-      out.push(['row', `${list.length} значка магазинов у ${Y(all[0])}: высоты ${[...new Set(hs)].join('/')}`]);
+    if (list.every(e => e.matches('.sbtn')) && (Math.max(...ws_) - Math.min(...ws_) > 2 || Math.max(...hs) - Math.min(...hs) > 1))  // значки в блоке одной ширины и высоты
+      out.push(['row', `${list.length} значка магазинов у ${Y(all[0])}: ширины ${[...new Set(ws_)].join('/')}, высоты ${[...new Set(hs)].join('/')}`]);
     else for (const [, row] of rows) {
       if (row.length < 2) continue;
       const rr = row.map(e => e.getBoundingClientRect()), w2 = rr.map(r => Math.round(r.width)), h2 = rr.map(r => Math.round(r.height));
@@ -288,7 +292,7 @@ cleanup();
 // ---------- отчёт ----------
 const by = {};
 for (const f of found) (by[f[0]] ||= []).push(f);
-const NAMES = { hscroll: 'горизонтальная прокрутка', overflow: 'текст за краем', row: 'разный размер в ряду', asym: 'несимметричный отступ', gap: 'пустота по вертикали', cover: 'наложение', error: 'ошибка проверки' };
+const NAMES = { hscroll: 'горизонтальная прокрутка', overflow: 'текст за краем', row: 'разный размер в ряду', asym: 'несимметричный отступ', gap: 'пустота по вертикали', cover: 'наложение', error: 'ошибка проверки', header: 'шапка за краем' };
 console.log(`layout_check: ${PAGES.length} стр. × ${WIDTHS.length} ширин, ${Math.round((Date.now() - t0) / 1000)} с, ошибок ${found.length}`);
 for (const k of Object.keys(by)) {
   console.log(`\n${NAMES[k] || k}: ${by[k].length}`);
