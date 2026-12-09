@@ -5,7 +5,7 @@
 # В сборку (build.py) не входит: запускать, когда в pisar-android переснялись экраны:
 #   python3 tools/tour_shots.py [путь к pisar-android]
 import os, sys, json
-from PIL import Image
+from PIL import Image, ImageStat
 
 ANDROID = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/Documents/Project/pisar-android')
 V2 = os.path.join(ANDROID, 'tools', 'store-screens', 'v2')
@@ -27,6 +27,14 @@ for lang in LANGS:
     if os.path.exists(lp): cfg.update(json.load(open(lp)))
     os.makedirs(os.path.join(OUT, lang), exist_ok=True)
     d = data[lang] = {'caps': {str(n): T[lang]['cap'][str(n)] for n in CHAPTERS}, 'pops': {}}
+    # в снимке чата бывает не полоска записи, а кнопка P (fr, pl тёмная на 09.12): левая половина однотонная.
+    # Разметка общая для обеих тем, поэтому полоску ставим, только если она есть в обеих
+    def pill_ok(theme):
+        chat = Image.open(os.path.join(V2, 'shots', f'{lang}_{theme}_6chat.png')).convert('RGB')
+        x0, y0, x1, y1 = cfg['6']['pill']
+        return ImageStat.Stat(chat.crop((x0 + 10, y0 + 10, (x0 + x1) // 2, y1 - 10)).convert('L')).stddev[0] > 12
+    has_pill = pill_ok('light') and pill_ok('dark')
+    if not has_pill: print('нет полоски записи в чате, без неё:', lang)
     for theme in ('light', 'dark'):
         shot = lambda n: Image.open(os.path.join(V2, 'shots', f'{lang}_{theme}_{n}.png')).convert('RGB')
         for n in CHAPTERS:
@@ -37,7 +45,9 @@ for lang in LANGS:
                 chat = C.clean_send(C.fixbar(shot('6chat')))
                 pill = C.pill_clean(chat, c['pill']); f = c['field']
                 x1 = 1080 - 40; y1 = f[1] - 70  # полоска справа над полем, как на скриншоте магазина
-                pops = [([x1 - pill.width, y1 - pill.height, x1, y1], pill), (f, chat.crop(tuple(f)))]
+                pops = [(f, chat.crop(tuple(f)))]
+                # в снимке чата бывает не полоска записи, а кнопка P (fr, pl на 09.12): левая половина однотонная, полоску не ставим
+                if has_pill: pops.insert(0, ([x1 - pill.width, y1 - pill.height, x1, y1], pill))
             elif 'cards' in c:
                 pops = [(it['box'], scr.crop(tuple(it['box']))) for it in c['cards']]
             else:
