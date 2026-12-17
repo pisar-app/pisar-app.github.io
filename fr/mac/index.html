@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/blog.css?v=fb99ee99">
-<link rel="stylesheet" href="/assets/pages.css?v=17c0b995">
+<link rel="stylesheet" href="/assets/pages.css?v=consent-20261217">
 <script>(function(){var p=new URLSearchParams(location.search).get('t');var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=p||s;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
-<script src="/assets/notify.js?v=a39cc5ab" defer></script>
+<script src="/assets/notify.js?v=consent-20261217" defer></script>
 <!-- lang -->
 <link rel="alternate" hreflang="ru" href="https://pisar-app.ru/mac/">
 <link rel="alternate" hreflang="en" href="https://pisar-app.ru/en/mac/">
@@ -70,6 +70,7 @@
     <form class="notify" id="notify" action="https://api.pisar-app.ru/waitlist" method="post" novalidate data-empty="Saisissez votre e-mail." data-bad="Vérifiez l’adresse : elle semble contenir une erreur." data-ok="C’est noté, nous vous écrirons à la sortie." data-many="Trop de tentatives. Réessayez dans une heure." data-err="L’envoi a échoué. Réessayez plus tard." data-wait="Envoi en cours…">
 <label for="nm">Laissez votre e-mail, nous vous écrirons à la sortie de la version Mac.</label>
 <div class="nrow"><input id="nm" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Votre e-mail"><button type="submit">Me prévenir</button></div>
+<label class="nconsent"><input type="checkbox" name="consent" required> <span>J’accepte le traitement de mon adresse e-mail pour recevoir un seul message à la sortie de la version Mac. <a href="/fr/privacy/">Politique de confidentialité</a>.</span></label>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="nmsg" role="status" aria-live="polite"></p>
 <p class="nnote">Un seul e-mail à la sortie, pas de newsletter. <a href="/fr/privacy/">Politique de confidentialité</a></p>

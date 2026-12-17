@@ -68,6 +68,9 @@ html{scroll-padding-top:24px}
 .nmsg.err{color:var(--nerr)}
 .nnote{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0}
 .nnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.nconsent{display:flex!important;align-items:flex-start;gap:9px;margin:12px 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.nconsent input{flex:0 0 auto;margin:3px 0 0;accent-color:var(--accent)}
+.nconsent a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .notify .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 @media (max-width:480px){.nrow button{flex:1 1 100%}}
 

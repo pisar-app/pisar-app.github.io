@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/blog.css?v=fb99ee99">
-<link rel="stylesheet" href="/assets/pages.css?v=17c0b995">
+<link rel="stylesheet" href="/assets/pages.css?v=consent-20261217">
 <script>(function(){var p=new URLSearchParams(location.search).get('t');var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=p||s;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
-<script src="/assets/notify.js?v=a39cc5ab" defer></script>
+<script src="/assets/notify.js?v=consent-20261217" defer></script>
 <!-- lang -->
 <link rel="alternate" hreflang="ru" href="https://pisar-app.ru/mac/">
 <link rel="alternate" hreflang="en" href="https://pisar-app.ru/en/mac/">
@@ -70,6 +70,7 @@
     <form class="notify" id="notify" action="https://api.pisar-app.ru/waitlist" method="post" novalidate data-empty="Wpisz e-mail." data-bad="Sprawdź adres: wygląda na to, że jest w nim błąd." data-ok="Gotowe, napiszemy, gdy wyjdzie." data-many="Za dużo prób. Spróbuj za godzinę." data-err="Nie udało się wysłać. Spróbuj później." data-wait="Wysyłanie…">
 <label for="nm">Zostaw e-mail, a napiszemy, gdy wyjdzie wersja na Maca.</label>
 <div class="nrow"><input id="nm" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Twój e-mail"><button type="submit">Powiadom mnie</button></div>
+<label class="nconsent"><input type="checkbox" name="consent" required> <span>Zgadzam się na przetwarzanie mojego adresu e-mail, aby otrzymać jedną wiadomość o premierze wersji na Maca. <a href="/pl/privacy/">Polityka prywatności</a>.</span></label>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="nmsg" role="status" aria-live="polite"></p>
 <p class="nnote">Jeden e-mail o premierze, bez newslettera. <a href="/pl/privacy/">Polityka prywatności</a></p>

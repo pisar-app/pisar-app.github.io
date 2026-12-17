@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/blog.css?v=fb99ee99">
-<link rel="stylesheet" href="/assets/pages.css?v=17c0b995">
+<link rel="stylesheet" href="/assets/pages.css?v=consent-20261217">
 <script>(function(){var p=new URLSearchParams(location.search).get('t');var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=p||s;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
-<script src="/assets/notify.js?v=a39cc5ab" defer></script>
+<script src="/assets/notify.js?v=consent-20261217" defer></script>
 <!-- lang -->
 <link rel="alternate" hreflang="ru" href="https://pisar-app.ru/mac/">
 <link rel="alternate" hreflang="en" href="https://pisar-app.ru/en/mac/">
@@ -68,6 +68,7 @@
     <form class="notify" id="notify" action="https://api.pisar-app.ru/waitlist" method="post" novalidate data-empty="Впишите почту." data-bad="Проверьте почту: похоже, в ней ошибка." data-ok="Готово, напишем, когда выйдет." data-many="Слишком много попыток. Попробуйте через час." data-err="Не получилось отправить. Попробуйте позже." data-wait="Отправляю…">
 <label for="nm">Оставьте почту, и мы напишем, когда выйдет версия для Mac.</label>
 <div class="nrow"><input id="nm" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="Ваша почта"><button type="submit">Сообщить о выходе</button></div>
+<label class="nconsent"><input type="checkbox" name="consent" required> <span>Согласен на обработку почты, чтобы получить одно письмо о выходе версии для Mac. <a href="/ru/privacy/">Политика обработки персональных данных</a>.</span></label>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="nmsg" role="status" aria-live="polite"></p>
 <p class="nnote">Одно письмо о выходе, без рассылок. <a href="/ru/privacy/">Политика конфиденциальности</a></p>
