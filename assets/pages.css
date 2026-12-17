@@ -132,3 +132,6 @@ html{scroll-padding-top:24px}
 .pstat h1{font-size:clamp(40px,6vw,64px)}
 .pstat .ctas{margin-top:30px}
 @media (min-width:1024px){.pstat{padding:168px 0 152px;text-align:center}.hero.pstat>.wrap{display:block}.hero.pstat>.wrap>.lead{margin-left:auto}.hero.pstat .ctas{justify-content:center}}
+
+/* На странице Pro оставляем юридические ссылки в одну строку на широком экране и переносим на телефоне. */
+@media (max-width:600px){.pro-legal-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.pro-legal-links .pro-legal-sep{display:none}}
