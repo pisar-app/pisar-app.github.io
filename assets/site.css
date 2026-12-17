@@ -171,7 +171,7 @@ footer{padding-top:28px;padding-bottom:28px}
 @media (max-width:759px){.fcols{grid-template-columns:auto auto;grid-template-areas:"b c" "d c";justify-content:space-between;column-gap:40px}
   .fcols .fbrand{grid-area:b}.fcols nav:not(:last-child){grid-area:d}.fcols nav:last-child{grid-area:c}}
 @media (max-width:599px){.fcols{grid-template-columns:1fr;grid-template-areas:"b" "d" "c";gap:18px}
-  .fcols nav:not(:last-child){display:flex;flex-wrap:wrap;column-gap:16px}.fcols nav:not(:last-child) h4{width:100%}}
+  .fcols nav:not(:last-child){display:flex;flex-direction:column;align-items:flex-start;gap:4px}.fcols nav:not(:last-child) h4{width:100%}}
 /* кнопки магазинов (09.12): в блоке все одной ширины, по самой длинной надписи + 12 px с каждого края, содержимое по центру;
    от 760 px все в ряд, уже по две (2 × 2; нечётная последняя по центру той же ширины) */
 .sbadges{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
