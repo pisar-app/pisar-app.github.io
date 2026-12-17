@@ -112,7 +112,7 @@
 <li>Les <strong>dictionnaires pour le texte des images</strong> (Tesseract) sont téléchargés depuis Hugging Face, depuis la même organisation pisar : le russe et l’anglais avec le modèle de reconnaissance, les autres langues à la première image dans cette langue ou dans « Paramètres → Texte des images ».</li>
 <li>Les <strong>langues de traduction</strong> (si vous avez activé « Traduire pendant la dictée », désactivé par défaut) sont téléchargées depuis Hugging Face, depuis la même organisation pisar (modèles Firefox Translations, Mozilla). La traduction se fait sur le téléphone, le texte n’est envoyé nulle part.</li>
 </ul>
-<p>Lors du téléchargement, ces services voient, comme n’importe quel site, l’adresse IP du téléphone et les informations techniques de la requête. Nous ne recevons pas ces données.</p>
+<p>Lors du téléchargement des modèles, le téléphone interroge d’abord GitHub Releases lorsqu’un miroir GitHub est configuré, puis utilise Hugging Face si nécessaire ; certains fichiers ne sont téléchargés que depuis Hugging Face. Ces services voient l’adresse IP du téléphone et les informations techniques de la requête. Nous ne recevons pas ces données ; l’audio, le texte reconnu et l’e-mail ne sont pas envoyés avec les requêtes de modèles.</p>
 <h3>2.2. Liens</h3>
 <p>Quand vous collez un lien vers un audio ou une vidéo (podcast, Google Drive, Dropbox, Yandex Disk), Pisar télécharge le fichier depuis ce site et le transcrit sur le téléphone. Le site voit une requête normale depuis l’adresse IP du téléphone. Pisar ne télécharge pas depuis les plateformes vidéo.</p>
 <h3>2.3. Statistiques et plantages</h3>
@@ -145,6 +145,8 @@ https://yandex.com/legal/confidential/</p>
 <p>L’e-mail et le numéro de facture sont conservés tant que l’achat est valable et servent uniquement à activer et restaurer Pro et à répondre à vos demandes. Pour les faire supprimer, écrivez à l’adresse de la section 10.</p>
 <h3>2.8. Liste des articles du blog</h3>
 <p>Quand vous ouvrez « Aide et contact → À propos », Pisar télécharge au plus une fois par jour la liste des articles du blog depuis pisar-app.ru pour en montrer un récent. Le site voit une requête normale depuis l’adresse IP du téléphone ; rien sur vous ni sur vos textes n’est transmis.</p>
+<h3>2.9. Hébergement du site</h3>
+<p>Le site pisar-app.ru est hébergé sur GitHub Pages. GitHub indique qu’il enregistre et conserve les adresses IP des visiteurs pour des raisons de sécurité. Sa politique de confidentialité indique que des données personnelles peuvent être traitées aux États-Unis et dans d’autres pays, sans préciser l’emplacement exact des journaux de sécurité Pages. L’e-mail saisi dans le formulaire d’annonce de la version Mac est envoyé à notre fonction Yandex Cloud, pas à GitHub.</p>
 <h2>3. Ce que nous ne faisons pas</h2>
 <ul>
 <li>Nous ne vendons pas de données et ne les transmettons pas à des fins publicitaires. Pisar n’a pas de publicité.</li>

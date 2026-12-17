@@ -35,8 +35,8 @@
 <link rel="alternate" hreflang="nl" href="https://pisar-app.ru/nl/privacy/">
 <link rel="alternate" hreflang="bg" href="https://pisar-app.ru/bg/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://pisar-app.ru/en/privacy/">
-<link rel="stylesheet" href="/assets/site.css?v=24069203">
-<script src="/assets/site.js?v=3deae574" defer></script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 <!-- /lang -->
 </head>
 <body>
@@ -177,7 +177,7 @@
 <li>Os <strong>dicionários para texto de imagens</strong> (Tesseract) são baixados do Hugging Face, da mesma organização pisar: russo e inglês junto com o modelo de reconhecimento, os outros idiomas na primeira imagem nesse idioma ou em “Configurações → Texto de imagens”.</li>
 <li>Os <strong>idiomas de tradução</strong> (se você ativou “Traduzir ao ditar”, desativado por padrão) são baixados do Hugging Face, da mesma organização pisar (modelos Firefox Translations, da Mozilla). A tradução é feita no celular e o texto não é enviado para lugar nenhum.</li>
 </ul>
-<p>No download, esses serviços veem, como qualquer site, o endereço IP do celular e os dados técnicos da solicitação. Nós não recebemos esses dados.</p>
+<p>Ao baixar modelos, o celular solicita primeiro ao GitHub Releases quando há um espelho GitHub configurado e, se necessário, tenta o Hugging Face; alguns arquivos são baixados apenas do Hugging Face. Esses serviços veem o endereço IP do celular e os dados técnicos da solicitação. Nós não recebemos esses dados; áudio, texto reconhecido e e-mail não são enviados junto com os pedidos de modelos.</p>
 <h3>2.2. Links</h3>
 <p>Quando você cola um link de áudio ou vídeo (podcast, Google Drive, Dropbox, Yandex Disk), o Pisar baixa o arquivo desse site e o transcreve no celular. O site vê uma solicitação comum vinda do endereço IP do celular. O Pisar não baixa de plataformas de vídeo.</p>
 <h3>2.3. Estatísticas e falhas</h3>
@@ -210,6 +210,8 @@ https://yandex.com/legal/confidential/</p>
 <p>O e-mail e o número da fatura ficam guardados enquanto a compra for válida e servem só para ativar e restaurar o Pro e responder às suas mensagens. Para apagá-los, escreva para o endereço da seção 10.</p>
 <h3>2.8. Lista de artigos do blog</h3>
 <p>Quando você abre “Ajuda e contato → Sobre”, o Pisar baixa de pisar-app.ru, no máximo uma vez por dia, a lista de artigos do blog para mostrar um recente. O site vê uma solicitação comum vinda do endereço IP do celular; nada sobre você ou seus textos é enviado.</p>
+<h3>2.9. Hospedagem do site</h3>
+<p>O site pisar-app.ru é hospedado no GitHub Pages. O GitHub informa que registra e armazena os endereços IP dos visitantes por segurança. Sua política de privacidade diz que pode tratar dados pessoais nos Estados Unidos e em outros países, mas não informa a localização exata dos registros de segurança do Pages. O e-mail digitado no formulário de aviso do lançamento para Mac é enviado à nossa função do Yandex Cloud, não ao GitHub.</p>
 <h2 id="s-4">3. O que não fazemos</h2>
 <ul>
 <li>Não vendemos dados nem os repassamos para publicidade. O Pisar não tem anúncios.</li>

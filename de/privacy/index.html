@@ -35,8 +35,8 @@
 <link rel="alternate" hreflang="nl" href="https://pisar-app.ru/nl/privacy/">
 <link rel="alternate" hreflang="bg" href="https://pisar-app.ru/bg/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://pisar-app.ru/en/privacy/">
-<link rel="stylesheet" href="/assets/site.css?v=24069203">
-<script src="/assets/site.js?v=3deae574" defer></script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 <!-- /lang -->
 </head>
 <body>
@@ -177,7 +177,7 @@
 <li><strong>Wörterbücher für Text aus Bildern</strong> (Tesseract) werden aus derselben Organisation pisar auf Hugging Face geladen: Russisch und Englisch zusammen mit dem Erkennungsmodell, andere Sprachen beim ersten Bild in dieser Sprache oder unter „Einstellungen → Text aus Bildern“.</li>
 <li><strong>Übersetzungssprachen</strong> (wenn Sie „Beim Diktieren übersetzen“ eingeschaltet haben, standardmäßig aus) werden aus derselben Organisation pisar auf Hugging Face geladen (Modelle von Firefox Translations, Mozilla). Die Übersetzung läuft auf dem Handy, der Text wird nirgendwohin gesendet.</li>
 </ul>
-<p>Beim Laden sehen diese Dienste, wie jede Website, die IP-Adresse des Handys und technische Angaben der Anfrage. Wir erhalten diese Daten nicht.</p>
+<p>Beim Herunterladen von Modellen fragt das Handy zuerst GitHub Releases an, wenn ein GitHub-Spiegel eingerichtet ist, und wechselt bei Bedarf zu Hugging Face; manche Dateien werden nur von Hugging Face geladen. Diese Dienste sehen die IP-Adresse des Handys und technische Angaben zur Anfrage. Wir erhalten diese Daten nicht; Audio, erkannter Text und E-Mail werden bei Modellanfragen nicht mitgesendet.</p>
 <h3>2.2. Links</h3>
 <p>Wenn Sie einen Link zu Audio oder Video einfügen (Podcast, Google Drive, Dropbox, Yandex Disk), lädt Pisar die Datei von dieser Website und transkribiert sie auf dem Handy. Die Website sieht eine normale Anfrage von der IP-Adresse des Handys. Von Videoplattformen lädt Pisar nichts.</p>
 <h3>2.3. Statistik und Abstürze</h3>
@@ -210,6 +210,8 @@ https://yandex.com/legal/confidential/</p>
 <p>E-Mail-Adresse und Rechnungsnummer werden gespeichert, solange der Kauf gilt, und dienen nur dazu, Pro freizuschalten und wiederherzustellen und Ihre Anfragen zu beantworten. Löschen lassen können Sie sie per E-Mail an die Adresse aus Abschnitt 10.</p>
 <h3>2.8. Liste der Blogartikel</h3>
 <p>Wenn Sie „Hilfe und Kontakt → Über die App“ öffnen, lädt Pisar höchstens einmal am Tag die Liste der Blogartikel von pisar-app.ru, um einen neuen zu zeigen. Die Website sieht eine normale Anfrage von der IP-Adresse des Handys; über Sie und Ihre Texte wird nichts übertragen.</p>
+<h3>2.9. Website-Hosting</h3>
+<p>Die Website pisar-app.ru wird mit GitHub Pages gehostet. GitHub zufolge werden IP-Adressen von Besuchern zu Sicherheitszwecken protokolliert und gespeichert. Laut Datenschutzerklärung kann GitHub personenbezogene Daten in den USA und anderen Ländern verarbeiten; den genauen Speicherort der Pages-Sicherheitsprotokolle nennt GitHub nicht. Die E-Mail-Adresse aus dem Formular für die Mac-Veröffentlichung geht an unsere Yandex-Cloud-Funktion, nicht an GitHub.</p>
 <h2 id="s-4">3. Was wir nicht tun</h2>
 <ul>
 <li>Wir verkaufen keine Daten und geben sie nicht für Werbung weiter. In Pisar gibt es keine Werbung.</li>

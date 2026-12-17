@@ -35,8 +35,8 @@
 <link rel="alternate" hreflang="nl" href="https://pisar-app.ru/nl/privacy/">
 <link rel="alternate" hreflang="bg" href="https://pisar-app.ru/bg/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://pisar-app.ru/en/privacy/">
-<link rel="stylesheet" href="/assets/site.css?v=24069203">
-<script src="/assets/site.js?v=3deae574" defer></script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 <!-- /lang -->
 </head>
 <body>
@@ -177,7 +177,7 @@
 <li><strong>Woordenboeken voor tekst uit afbeeldingen</strong> (Tesseract) worden gedownload van Hugging Face, uit dezelfde organisatie pisar: Russisch en Engels samen met het herkenningsmodel, andere talen bij de eerste afbeelding in die taal of in ‘Instellingen → Tekst uit afbeeldingen’.</li>
 <li><strong>Vertaaltalen</strong> (als je ‘Vertalen tijdens het dicteren’ hebt aangezet, standaard uit) worden gedownload van Hugging Face, uit dezelfde organisatie pisar (modellen van Firefox Translations, Mozilla). De vertaling gebeurt op de telefoon, de tekst gaat nergens heen.</li>
 </ul>
-<p>Bij het downloaden zien deze diensten, zoals elke website, het IP-adres van de telefoon en technische gegevens van het verzoek. Wij krijgen deze gegevens niet.</p>
+<p>Bij het downloaden vraagt de telefoon eerst GitHub Releases op als er een GitHub-mirror is ingesteld, en probeert zo nodig Hugging Face; sommige bestanden worden alleen van Hugging Face gedownload. Deze diensten zien het IP-adres van de telefoon en technische gegevens van het verzoek. Wij ontvangen deze gegevens niet; audio, herkende tekst en e-mail worden niet meegestuurd met modelverzoeken.</p>
 <h3>2.2. Links</h3>
 <p>Als je een link naar audio of video plakt (podcast, Google Drive, Dropbox, Yandex Disk), downloadt Pisar het bestand van die website en schrijft het uit op de telefoon. De website ziet een gewoon verzoek vanaf het IP-adres van de telefoon. Van videoplatforms downloadt Pisar niet.</p>
 <h3>2.3. Statistieken en crashes</h3>
@@ -210,6 +210,8 @@ https://yandex.com/legal/confidential/</p>
 <p>E-mailadres en factuurnummer worden bewaard zolang de aankoop geldig is en dienen alleen om Pro aan te zetten en te herstellen en je vragen te beantwoorden. Laten verwijderen kan per mail naar het adres uit onderdeel 10.</p>
 <h3>2.8. Lijst met blogartikelen</h3>
 <p>Als je ‘Hulp en contact → Over de app’ opent, downloadt Pisar hoogstens één keer per dag de lijst met blogartikelen van pisar-app.ru om een recent artikel te tonen. De website ziet een gewoon verzoek vanaf het IP-adres van de telefoon; over jou en je teksten wordt niets doorgegeven.</p>
+<h3>2.9. Websitehosting</h3>
+<p>De website pisar-app.ru wordt gehost op GitHub Pages. GitHub zegt IP-adressen van bezoekers voor de veiligheid te registreren en op te slaan. Volgens de privacyverklaring kan GitHub persoonsgegevens verwerken in de VS en andere landen; de exacte locatie van de beveiligingslogboeken van Pages wordt niet genoemd. Het e-mailadres in het formulier voor een melding over de Mac-release gaat naar onze Yandex Cloud-functie, niet naar GitHub.</p>
 <h2 id="s-4">3. Wat we niet doen</h2>
 <ul>
 <li>We verkopen geen gegevens en geven ze niet door voor advertenties. Pisar heeft geen advertenties.</li>

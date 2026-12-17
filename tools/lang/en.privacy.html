@@ -112,7 +112,7 @@
 <li><strong>Dictionaries for text in images</strong> (Tesseract) are downloaded from Hugging Face, from the same pisar organization: Russian and English together with the recognition model, other languages the first time you recognize an image in that language or in “Settings → Text from pictures”.</li>
 <li><strong>Translation languages</strong> (only if you turn on “Translate while dictating”, off by default) are downloaded from Hugging Face, from the same pisar organization (Firefox Translations models by Mozilla). Translation runs on the phone; your text is not sent anywhere.</li>
 </ul>
-<p>As with any website, these services see the phone’s IP address and technical request details when downloading. We do not receive this data.</p>
+<p>When models are downloaded, the phone requests GitHub Releases first when a GitHub mirror is configured, then falls back to Hugging Face if needed; some files are downloaded only from Hugging Face. These services see the phone’s IP address and technical request details. We do not receive this data; audio, recognized text, and email are not sent with model requests.</p>
 <h3>2.2. Links</h3>
 <p>When you paste a link to audio or video (a podcast, Google Drive, Dropbox, Yandex Disk), Pisar downloads the file from that site and transcribes it on the phone. The site sees a normal request from the phone’s IP address. Pisar does not download from video hosting sites.</p>
 <h3>2.3. Statistics and crashes</h3>
@@ -145,6 +145,8 @@ https://yandex.com/legal/confidential/</p>
 <p>Email and invoice number are kept while the purchase is valid and are used only to issue and restore Pro and to answer your requests. To delete them, write to us (section 10).</p>
 <h3>2.8. Blog article list</h3>
 <p>When you open “Help &amp; contact → About”, Pisar downloads the list of blog articles from pisar-app.ru no more than once a day to show a fresh one. The site sees an ordinary request from your phone’s IP address; nothing about you or your texts is sent.</p>
+<h3>2.9. Website hosting</h3>
+<p>The pisar-app.ru website is hosted on GitHub Pages. GitHub says it records and stores visitors’ IP addresses for security. Its privacy statement says it may process personal data in the United States and other countries; it does not identify the exact location of Pages security logs. The email entered in the Mac launch notification form is sent to our Yandex Cloud function, not to GitHub.</p>
 <h2>3. What we don’t do</h2>
 <ul>
 <li>We don’t sell data or share it for advertising. Pisar has no ads.</li>

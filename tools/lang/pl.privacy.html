@@ -112,7 +112,7 @@
 <li><strong>Słowniki do tekstu z obrazów</strong> (Tesseract) są pobierane z Hugging Face, z tej samej organizacji pisar: rosyjski i angielski razem z modelem rozpoznawania, inne języki przy pierwszym obrazie w danym języku albo w „Ustawienia → Tekst z obrazów”.</li>
 <li><strong>Języki tłumaczenia</strong> (jeśli włączona jest opcja „Tłumacz podczas dyktowania”, domyślnie wyłączona) są pobierane z Hugging Face, z tej samej organizacji pisar (modele Firefox Translations, Mozilla). Tłumaczenie odbywa się na telefonie, tekst nigdzie nie jest wysyłany.</li>
 </ul>
-<p>Przy pobieraniu te usługi, jak każda strona internetowa, widzą adres IP telefonu i dane techniczne zapytania. My tych danych nie dostajemy.</p>
+<p>Podczas pobierania modeli telefon najpierw odpytuje GitHub Releases, jeśli skonfigurowano tam mirror, a w razie potrzeby korzysta z Hugging Face; niektóre pliki są pobierane tylko z Hugging Face. Te usługi widzą adres IP telefonu i techniczne dane żądania. Nie otrzymujemy tych danych; dźwięk, rozpoznany tekst i e-mail nie są wysyłane w żądaniach pobierania modeli.</p>
 <h3>2.2. Linki</h3>
 <p>Gdy wklejasz link do audio lub wideo (podcast, Google Drive, Dropbox, Yandex Disk), Pisar pobiera plik z tej strony i przepisuje go na telefonie. Strona widzi zwykłe zapytanie z adresu IP telefonu. Pisar nie pobiera z serwisów wideo.</p>
 <h3>2.3. Statystyki i awarie</h3>
@@ -145,6 +145,8 @@ https://yandex.com/legal/confidential/</p>
 <p>E-mail i numer faktury są przechowywane, dopóki zakup jest ważny, i służą tylko do włączenia i przywrócenia Pro oraz odpowiedzi na twoje zgłoszenia. Żeby je usunąć, napisz na adres z sekcji 10.</p>
 <h3>2.8. Lista artykułów bloga</h3>
 <p>Gdy otwierasz „Pomoc i kontakt → O aplikacji”, Pisar nie częściej niż raz na dobę pobiera z pisar-app.ru listę artykułów bloga, żeby pokazać najnowszy. Strona widzi zwykłe zapytanie z adresu IP telefonu; nic o tobie ani o twoich tekstach nie jest przekazywane.</p>
+<h3>2.9. Hosting strony</h3>
+<p>Strona pisar-app.ru jest hostowana w GitHub Pages. GitHub informuje, że zapisuje i przechowuje adresy IP odwiedzających ze względów bezpieczeństwa. Jego polityka prywatności mówi, że dane osobowe mogą być przetwarzane w USA i innych krajach, ale nie wskazuje dokładnej lokalizacji dzienników bezpieczeństwa Pages. E-mail wpisany w formularzu powiadomienia o premierze wersji na Maca trafia do naszej funkcji Yandex Cloud, a nie do GitHuba.</p>
 <h2>3. Czego nie robimy</h2>
 <ul>
 <li>Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych. W Pisar nie ma reklam.</li>

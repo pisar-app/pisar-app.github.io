@@ -112,7 +112,7 @@
 <li>Los <strong>diccionarios para el texto de imágenes</strong> (Tesseract) se descargan de Hugging Face, de la misma organización pisar: ruso e inglés junto con el modelo de reconocimiento, los demás idiomas con la primera imagen en ese idioma o en «Ajustes → Texto de imágenes».</li>
 <li>Los <strong>idiomas de traducción</strong> (si activaste «Traducir al dictar», desactivado por defecto) se descargan de Hugging Face, de la misma organización pisar (modelos de Firefox Translations, de Mozilla). La traducción se hace en el teléfono y el texto no se envía a ninguna parte.</li>
 </ul>
-<p>Al descargar, estos servicios ven, como cualquier web, la dirección IP del teléfono y los datos técnicos de la solicitud. Nosotros no recibimos esos datos.</p>
+<p>Al descargar modelos, el teléfono solicita primero GitHub Releases si hay un espejo configurado allí y, si hace falta, recurre a Hugging Face; algunos archivos solo se descargan de Hugging Face. Estos servicios ven la dirección IP del teléfono y los datos técnicos de la solicitud. Nosotros no recibimos esos datos; el audio, el texto reconocido y el correo no se envían con las solicitudes de modelos.</p>
 <h3>2.2. Enlaces</h3>
 <p>Cuando pegas un enlace a un audio o un vídeo (pódcast, Google Drive, Dropbox, Yandex Disk), Pisar descarga el archivo de esa web y lo transcribe en el teléfono. La web ve una solicitud normal desde la dirección IP del teléfono. Pisar no descarga de plataformas de vídeo.</p>
 <h3>2.3. Estadísticas y fallos</h3>
@@ -145,6 +145,8 @@ https://yandex.com/legal/confidential/</p>
 <p>El correo y el número de factura se guardan mientras la compra es válida y solo sirven para activar y restaurar Pro y para responder a tus consultas. Para que los borremos, escribe a la dirección de la sección 10.</p>
 <h3>2.8. Lista de artículos del blog</h3>
 <p>Cuando abres «Ayuda y contacto → Acerca de», Pisar descarga de pisar-app.ru, como mucho una vez al día, la lista de artículos del blog para mostrar uno reciente. La web ve una solicitud normal desde la dirección IP del teléfono; no se envía nada sobre ti ni sobre tus textos.</p>
+<h3>2.9. Alojamiento del sitio</h3>
+<p>El sitio pisar-app.ru está alojado en GitHub Pages. GitHub indica que registra y guarda las direcciones IP de los visitantes por motivos de seguridad. Su política de privacidad dice que puede tratar datos personales en Estados Unidos y otros países, pero no indica la ubicación exacta de los registros de seguridad de Pages. El correo introducido en el formulario para avisar del lanzamiento de Mac se envía a nuestra función de Yandex Cloud, no a GitHub.</p>
 <h2>3. Lo que no hacemos</h2>
 <ul>
 <li>No vendemos datos ni los cedemos para publicidad. Pisar no tiene anuncios.</li>
